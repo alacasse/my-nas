@@ -1,6 +1,8 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+namespace: nas
+
 resources:
   - deployment.yaml
   - service.yaml
@@ -16,3 +18,7 @@ configMapGenerator:
     files:
       - scripts/init-config-perms.sh
       - scripts/init-filebrowser.sh
+    options:
+      # Disable hash suffix to ensure deployment can find the ConfigMap
+      # Kustomize's name transformer wasn't working properly with the hashed name
+      disableNameSuffixHash: true
