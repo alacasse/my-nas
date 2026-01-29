@@ -1,0 +1,10 @@
+- Documentation:
+    - Kubernetes:
+        - href: https://kubernetes.io/docs/
+          icon: kubernetes
+    - K3S:
+        - href: https://docs.k3s.io/
+          icon: k3s
+    - FluxCD:
+        - href: https://fluxcd.io/flux/
+          icon: flux-cd

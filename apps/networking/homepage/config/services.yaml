@@ -1,0 +1,23 @@
+- Management:
+    - Portainer:
+        href: http://portainer.{{HOMEPAGE_VAR_DOMAIN_NAME}}:8888
+        description: Container Management
+        icon: portainer
+    - Filebrowser:
+        href: https://files.{{HOMEPAGE_VAR_DOMAIN_NAME}}:8443
+        description: File Management
+        icon: filebrowser
+- Media:
+    - qBittorrent:
+        href: https://torrent.{{HOMEPAGE_VAR_DOMAIN_NAME}}:8443
+        description: Torrent Client
+        icon: qbittorrent
+- Monitoring:
+    - Grafana:
+        href: http://grafana.{{HOMEPAGE_VAR_DOMAIN_NAME}}:8888
+        description: Metrics Dashboard
+        icon: grafana
+    - Prometheus:
+        href: http://prometheus.{{HOMEPAGE_VAR_DOMAIN_NAME}}:8888
+        description: Metrics Database
+        icon: prometheus

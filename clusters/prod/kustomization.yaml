@@ -11,6 +11,7 @@ resources:
   # Static PVs for shared NAS media paths
   - pv.yaml
   - traefik-config.yaml
+  - ./homepage
 
 patches:
   # Use ZFS storage class for prod on app-specific PVCs
@@ -45,26 +46,15 @@ patches:
       - op: add
         path: /spec/volumeName
         value: nas-media-pv
-  - target:
-      kind: Deployment
-      name: homepage
-    patch: |-
-      - op: add
-        path: /spec/template/spec/containers/0/env
-        value:
-          - name: HOMEPAGE_VAR_DOMAIN_NAME
-            value: nas.lan
-          - name: HOMEPAGE_ALLOWED_HOSTS
-            value: nas.lan
 
 configMapGenerator:
   - name: cluster-vars
     literals:
-      - DOMAIN_NAME=nas.lan
-      - QBITTORRENT_HOST=torrent.nas.lan
-      - PORTAINER_HOST=portainer.nas.lan
-      - HOMEPAGE_HOST=nas.lan
-      - FILEBROWSER_HOST=files.nas.lan
+      - DOMAIN_NAME=nas.mydomain.com
+      - QBITTORRENT_HOST=torrent.nas.mydomain.com
+      - PORTAINER_HOST=portainer.nas.mydomain.com
+      - HOMEPAGE_HOST=nas.mydomain.com
+      - FILEBROWSER_HOST=files.nas.mydomain.com
 
 replacements:
   - source:
@@ -116,14 +106,14 @@ replacements:
           kind: Deployment
           name: homepage
         fieldPaths:
-          - spec.template.spec.containers.0.env.[name=HOMEPAGE_VAR_DOMAIN_NAME].value
+          - spec.template.spec.containers.0.env.[name=DOMAIN_NAME].value
   - source:
       kind: ConfigMap
       name: cluster-vars
-      fieldPath: data.HOMEPAGE_HOST
+      fieldPath: data.DOMAIN_NAME
     targets:
       - select:
           kind: Deployment
           name: homepage
         fieldPaths:
-          - spec.template.spec.containers.0.env.[name=HOMEPAGE_ALLOWED_HOSTS].value
+          - spec.template.spec.containers.0.env.[name=HOMEPAGE_VAR_DOMAIN_NAME].value

@@ -37,6 +37,10 @@ spec:
         env:
         - name: HOMEPAGE_CONFIG_DIR
           value: /app/config
+        - name: DOMAIN_NAME
+          value: PLACEHOLDER  # Replaced by cluster overlays
+        - name: HOMEPAGE_VAR_DOMAIN_NAME
+          value: PLACEHOLDER  # Replaced by cluster overlays
         volumeMounts:
         - name: config
           mountPath: /app/config

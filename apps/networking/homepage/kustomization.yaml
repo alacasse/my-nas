@@ -5,5 +5,18 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
-  - configmap.yaml
   - rbac.yaml
+
+# Hash suffix is enabled by default (Kustomize default behavior)
+# This ensures ConfigMap changes trigger pod restarts automatically
+
+configMapGenerator:
+  - name: homepage-config
+    files:
+      - settings.yaml=config/settings.yaml
+      - services.yaml=config/services.yaml
+      - bookmarks.yaml=config/bookmarks.yaml
+      - widgets.yaml=config/widgets.yaml
+      - kubernetes.yaml=config/kubernetes.yaml
+
+

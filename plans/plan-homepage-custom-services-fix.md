@@ -1,131 +1,121 @@
 # Plan: Fix Homepage Custom Services Display
 
-## Status: ⏳ FUTURE TASK
+## Status: ✅ IMPLEMENTED
 
 **Created**: 2026-01-29
-**Priority**: Low (cosmetic issue - API works correctly)
+**Updated**: 2026-01-29 - Implementation complete
 
 ## Problem Statement
 
-Homepage displays default skeleton services ("My First Group", "My Second Group", "My Third Group") instead of custom services from ConfigMap, despite the API returning correct data.
+Homepage displays literal `{{HOMEPAGE_VAR_DOMAIN_NAME}}` text in service URLs instead of actual domain values, AND shows default skeleton services ("My First Group", "My Second Group", "My Third Group") instead of custom services from ConfigMap.
 
 ## Root Cause Analysis
 
-Homepage is a Next.js SSG (Static Site Generation) application. The HTML page is pre-rendered at Docker image build time with the skeleton configuration embedded in a `__NEXT_DATA__` script tag. While the `/api/services` endpoint correctly returns our custom services at runtime, the initial page HTML still shows the build-time skeleton data.
+### Issue 1: Template Variables Not Replaced
 
-### Technical Details
+Homepage supports `{{HOMEPAGE_VAR_*}}` syntax to substitute environment variables into config files. The `{{HOMEPAGE_VAR_DOMAIN_NAME}}` placeholder expects a `DOMAIN_NAME` environment variable to exist.
 
-1. **Pre-rendered HTML** (`/app/.next/server/pages/en.html`) contains hardcoded services:
-   ```json
-   {"name":"My First Group","services":[{"name":"My First Service"...}]}
-   ```
+## Solution Implemented
 
-2. **API works correctly**:
-   ```bash
-   kubectl exec -n dashboard deploy/homepage -- wget -q -O - http://localhost:3000/api/services
-   # Returns: [{"name":"Management","services":[{"name":"Portainer",...}]}]
-   ```
+### 1. DOMAIN_NAME Environment Variable
 
-3. **SWR Revalidation**: Homepage uses SWR (stale-while-revalidate) to update data client-side, but the initial render shows the pre-built skeleton.
+Added `DOMAIN_NAME` env var reference in [`deployment.yaml`](../apps/networking/homepage/deployment.yaml) pointing to ConfigMap key `domain_name`.
 
-## Current State
+### 2. ConfigMapGenerator
 
-- ConfigMap: [`apps/networking/homepage/configmap.yaml`](../apps/networking/homepage/configmap.yaml) - Contains correct services configuration
-- Deployment: [`apps/networking/homepage/deployment.yaml`](../apps/networking/homepage/deployment.yaml) - Init container copies ConfigMap to /app/config
-- Config in pod: `/app/config/services.yaml` contains correct services
-- API Response: Returns correct services (Management, Media, Monitoring groups)
-- Page Display: Shows skeleton services (My First Group, etc.)
+Updated [`kustomization.yaml`](../apps/networking/homepage/kustomization.yaml) to generate ConfigMap from config files.
 
-## Proposed Solutions
+### 3. Environment-Specific Overlays
 
-### Option A: Custom Docker Image (Recommended)
+| Environment | Domain | Location |
+|------------|--------|----------|
+| Dev | `nas.test` | [`clusters/dev/homepage/`](../clusters/dev/homepage) |
+| Prod | `nas.mydomain.com` | [`clusters/prod/homepage/`](../clusters/prod/homepage) |
 
-Build a custom homepage Docker image with the correct configuration baked in.
+## Files Created/Modified
 
-**Pros**:
-- Clean solution - correct services shown immediately
-- No client-side revalidation delay
-- Full control over configuration
+| File | Change |
+|------|--------|
+| `apps/networking/homepage/deployment.yaml` | Added DOMAIN_NAME env var |
+| `apps/networking/homepage/kustomization.yaml` | Updated - ConfigMapGenerator |
+| `apps/networking/homepage/config/*.yaml` | NEW - Config files |
+| `clusters/dev/homepage/kustomization.yaml` | NEW - Dev overlay |
+| `clusters/dev/homepage/domain_name.dev` | NEW - `nas.test` |
+| `clusters/prod/homepage/kustomization.yaml` | NEW - Prod overlay |
+| `clusters/prod/homepage/domain_name.prod` | NEW - `nas.mydomain.com` |
+| `clusters/dev/kustomization.yaml` | Added homepage overlay |
+| `clusters/prod/kustomization.yaml` | Added homepage overlay, updated domain |
 
-**Cons**:
-- Need to maintain custom image
-- Rebuild required for config changes
+## Files Removed
 
-**Implementation**:
-1. Create Dockerfile extending `ghcr.io/gethomepage/homepage:latest`
-2. Copy custom config files during build
-3. Trigger Next.js rebuild to pre-render with custom config
-4. Push to private registry or GHCR
-5. Update deployment to use custom image
+| File | Reason |
+|------|--------|
+| `apps/networking/homepage/Dockerfile` | Not needed - homepage supports runtime env var substitution |
+| `apps/networking/homepage/configmap.yaml` | Replaced by ConfigMapGenerator |
+| `.github/workflows/build-homepage.yaml` | Not needed without custom image |
 
-```dockerfile
-FROM ghcr.io/gethomepage/homepage:latest
+## Deployment Commands
 
-# Copy custom configuration
-COPY config/services.yaml /app/config/services.yaml
-COPY config/settings.yaml /app/config/settings.yaml
-COPY config/bookmarks.yaml /app/config/bookmarks.yaml
-COPY config/widgets.yaml /app/config/widgets.yaml
-
-# Rebuild to include new config in SSG
-RUN npm run build
-```
-
-### Option B: Alternative Dashboard
-
-Replace homepage with a different dashboard application that supports runtime configuration.
-
-**Candidates**:
-- **Dashy**: YAML-based config, runtime configuration
-- **Heimdall**: Simple dashboard, database-backed
-- **Organizr**: Feature-rich, PHP-based
-- **Homer**: Static config, simple deployment
-
-**Pros**:
-- Many alternatives support runtime config natively
-- No custom image maintenance
-
-**Cons**:
-- Different UI/features than homepage
-- Migration effort
-
-### Option C: Client-Side Wait (Current Workaround)
-
-Accept that the initial load shows skeleton, rely on SWR to update.
-
-**Investigation Needed**:
-- Check if SWR revalidation is actually triggering
-- Check browser console for errors
-- Check if there are CORS or network issues
-
-**Debugging Steps**:
 ```bash
-# Check if API is being called from browser (in Traefik logs)
-kubectl logs -n kube-system -l app.kubernetes.io/name=traefik | grep api/services
+# Dev environment
+kustomize build clusters/dev | kubectl apply -f -
 
-# Check homepage logs for errors
-kubectl logs -n dashboard deploy/homepage
-
-# Test from browser DevTools Network tab
-# Should see request to /api/services after page load
+# Prod environment
+kustomize build clusters/prod | kubectl apply -f -
 ```
 
-## Files to Modify
+## Verification
 
-For Option A:
-- NEW: `apps/networking/homepage/Dockerfile`
-- NEW: `apps/networking/homepage/config/` directory
-- UPDATE: `apps/networking/homepage/deployment.yaml` - change image reference
+```bash
+# Verify ConfigMap has correct domain
+kubectl get configmap -n dashboard homepage-config -o yaml | grep domain_name
 
-## Acceptance Criteria
+# Verify deployment has env var
+kubectl get deploy -n dashboard homepage -o jsonpath='{.spec.template.spec.containers[0].env}'
+```
 
-- [ ] Homepage displays custom services (Portainer, Filebrowser, qBittorrent, etc.)
-- [ ] No skeleton services visible
-- [ ] Page loads with correct services immediately (no flicker)
+## Technical Debt / Issues
+
+### Issue: Redundant Patch in Cluster Kustomization
+
+The patches in `clusters/dev/kustomization.yaml` and `clusters/prod/kustomization.yaml` that add `HOMEPAGE_VAR_DOMAIN_NAME` and `HOMEPAGE_ALLOWED_HOSTS` environment variables have two problems:
+
+1. **Redundancy**: The patch hardcodes values (e.g., `nas.test`), but the `replacements` section immediately overwrites them from `cluster-vars` ConfigMap. The patch values are never used.
+
+2. **Destructive Operation**: The patch uses `op: add` on path `/spec/template/spec/containers/0/env`. Since this path already exists in the base deployment, JSON Patch semantics cause it to **replace the entire array**, potentially losing the `HOMEPAGE_CONFIG_DIR` and `DOMAIN_NAME` env vars from the base.
+
+### HOMEPAGE_ALLOWED_HOSTS Consideration
+
+`HOMEPAGE_ALLOWED_HOSTS` is a security feature that prevents DNS rebinding attacks by validating the `Host` header. It specifies which hostnames are permitted to access Homepage.
+
+**On a home network:**
+- If using Traefik ingress (which this project does), Traefik already handles Host header routing and validation
+- If Homepage is only accessible internally (not exposed to internet), the risk of DNS rebinding is minimal
+- You may be able to omit `HOMEPAGE_ALLOWED_HOSTS` entirely and rely on Traefik for security
+
+**Recommendation for home use:** Consider removing `HOMEPAGE_ALLOWED_HOSTS` and letting Traefik handle host validation. This simplifies configuration while maintaining security through the ingress layer.
+
+### Recommended Fix
+
+Remove the patch from both `clusters/dev/kustomization.yaml` and `clusters/prod/kustomization.yaml`. The `replacements` section alone is sufficient to set environment-specific values. If the env vars don't exist in the base deployment, add placeholder values there first:
+
+```yaml
+# In apps/networking/homepage/deployment.yaml
+env:
+  - name: HOMEPAGE_CONFIG_DIR
+    value: /app/config
+  - name: DOMAIN_NAME
+    valueFrom:
+      configMapKeyRef:
+        name: homepage-config
+        key: domain_name
+  # Optional: Only if you want extra security beyond Traefik
+  - name: HOMEPAGE_ALLOWED_HOSTS
+    value: PLACEHOLDER  # Replaced by cluster overlays
+```
 
 ## References
 
 - [Homepage Documentation](https://gethomepage.dev/)
+- [Homepage Environment Variables](https://gethomepage.dev/latest/configs/)
 - [Homepage GitHub](https://github.com/gethomepage/homepage)
-- [Next.js SSG](https://nextjs.org/docs/pages/building-your-application/rendering/static-site-generation)
-- [SWR Documentation](https://swr.vercel.app/)

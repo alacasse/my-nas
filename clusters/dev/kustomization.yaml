@@ -10,6 +10,7 @@ resources:
   - ../../apps/networking
   - pv.yaml
   - traefik-config.yaml
+  - ./homepage
 
 patches:
   # Use manual PV binding for dev
@@ -63,17 +64,6 @@ patches:
       - op: add
         path: /spec/volumeName
         value: nas-media-pv
-  - target:
-      kind: Deployment
-      name: homepage
-    patch: |-
-      - op: add
-        path: /spec/template/spec/containers/0/env
-        value:
-          - name: HOMEPAGE_VAR_DOMAIN_NAME
-            value: nas.test
-          - name: HOMEPAGE_ALLOWED_HOSTS
-            value: nas.test
 
 configMapGenerator:
   - name: cluster-vars
@@ -135,14 +125,14 @@ replacements:
           kind: Deployment
           name: homepage
         fieldPaths:
-          - spec.template.spec.containers.0.env.[name=HOMEPAGE_VAR_DOMAIN_NAME].value
+          - spec.template.spec.containers.0.env.[name=DOMAIN_NAME].value
   - source:
       kind: ConfigMap
       name: cluster-vars
-      fieldPath: data.HOMEPAGE_HOST
+      fieldPath: data.DOMAIN_NAME
     targets:
       - select:
           kind: Deployment
           name: homepage
         fieldPaths:
-          - spec.template.spec.containers.0.env.[name=HOMEPAGE_ALLOWED_HOSTS].value
+          - spec.template.spec.containers.0.env.[name=HOMEPAGE_VAR_DOMAIN_NAME].value

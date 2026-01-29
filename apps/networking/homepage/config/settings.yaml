@@ -1,0 +1,15 @@
+title: NAS Dashboard
+favicon: https://raw.githubusercontent.com/gethomepage/homepage/main/public/favicon.ico
+theme: dark
+color: slate
+headerStyle: clean
+layout:
+  Management:
+    style: row
+    columns: 2
+  Media:
+    style: row
+    columns: 2
+  Monitoring:
+    style: row
+    columns: 3
