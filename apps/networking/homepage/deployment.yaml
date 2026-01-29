@@ -17,18 +17,26 @@ spec:
       initContainers:
       - name: init-config
         image: busybox:latest
-        command: ['sh', '-c', 'cp /config-src/* /app/config/']
+        command:
+        - sh
+        - -c
+        - |
+          cp /config-src/* /app/config/
+          mkdir -p /app/config/logs
+          chown -R 1000:1000 /app/config
         volumeMounts:
         - name: homepage-config
           mountPath: /config-src
         - name: config
           mountPath: /app/config
-
       containers:
       - name: homepage
         image: ghcr.io/gethomepage/homepage:latest
         ports:
         - containerPort: 3000
+        env:
+        - name: HOMEPAGE_CONFIG_DIR
+          value: /app/config
         volumeMounts:
         - name: config
           mountPath: /app/config

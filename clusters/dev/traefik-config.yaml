@@ -5,6 +5,36 @@ metadata:
   namespace: kube-system
 spec:
   valuesContent: |-
+    # Port configuration to avoid OMV6 conflicts
+    ports:
+      web:
+        port: 8888
+        exposePort: 8888
+      websecure:
+        port: 8443
+        exposePort: 8443
+    # Service configuration to use same ports as container
+    service:
+      ports:
+        web:
+          port: 8888
+          exposedPort: 8888
+        websecure:
+          port: 8443
+          exposedPort: 8443
+    # Metrics on port 9100 (avoid qBittorrent conflict on 8080)
+    metrics:
+      port: 9100
+    # Enable TLS on websecure entrypoint (self-signed cert)
+    tls:
+      enabled: true
+    # Dashboard on web entrypoint (HTTP)
+    ingressRoute:
+      dashboard:
+        enabled: true
+        entryPoints:
+          - web
+    # Access logs for debugging
     logs:
       access:
         enabled: true
