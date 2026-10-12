@@ -1,0 +1,20 @@
+{
+  "ram_mib": 8192,
+  "vcpus": 2,
+  "restrict": true,
+  "qemu_ipv6": false,
+  "disks": [
+    "boot.qcow2",
+    "data-1.qcow2",
+    "data-2.qcow2",
+    "data-3.qcow2",
+    "data-4.qcow2"
+  ],
+  "host_listen_addresses": [
+    "127.0.0.1:16379",
+    "127.0.0.1:18443",
+    "127.0.0.1:18445",
+    "127.0.0.1:18080",
+    "127.0.0.1:5959"
+  ]
+}

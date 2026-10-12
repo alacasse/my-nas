@@ -104,9 +104,13 @@ La reconstruction doit associer un inventaire lisible, une copie privée de la c
 
 Un essai sur une machine ou une VM isolée, avec des données de test, devra confirmer la procédure. Un service qui démarre avec un volume vide ne prouve pas que ses données ont été restaurées. Aucun essai, déploiement ou changement du NAS n'est réalisé par cette note.
 
+## Résultat des essais TrueNAS
+
+Le 12 octobre, les essais locaux ont validé une [récupération ciblée avec ACL](truenas-snapshot-trial.md) et une [Custom App Compose/Git](truenas-compose-trial.md) : persistance après redémarrage, suppression/recréation depuis le YAML, puis restauration de la donnée depuis une archive à froid exportée sur Fedora. Un contrôle avec des données absentes échoue malgré une app démarrée. Les preuves restent limitées à la VM ; sauvegardes indépendantes, reprise après réinstallation et migration matérielle ne sont pas validées. Aucun choix de migration ni changement du NAS actuel.
+
 ## Prochaine étape
 
-L'[inventaire en lecture seule](omv-inventory-2026-10-12.md), la vérification Kodi et le comparatif des plateformes sont disponibles. Préparer l'essai TrueNAS local, puis évaluer son adéquation avant de choisir la plateforme. Préparer ensuite sa version cible et une procédure de reconstruction tenant compte des sauvegardes, de ZFS et du retour arrière, avant de produire les fichiers de déploiement de la première application. Réévaluer l'accès invité au partage `config` avant d'y placer des secrets applicatifs. L'affectation du SSD reste une décision séparée.
+L'[inventaire en lecture seule](omv-inventory-2026-10-12.md), la vérification Kodi et le comparatif des plateformes sont disponibles. Évaluer les essais TrueNAS locaux terminés, puis valider sauvegardes, import représentatif et reprise après réinstallation avant de choisir la plateforme. Préparer ensuite sa version cible et une procédure de reconstruction tenant compte des sauvegardes, de ZFS et du retour arrière, avant de produire les fichiers de déploiement de la première application. Réévaluer l'accès invité au partage `config` avant d'y placer des secrets applicatifs. L'affectation du SSD reste une décision séparée.
 
 ## Références
 

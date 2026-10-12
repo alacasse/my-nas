@@ -1,0 +1,83 @@
+{
+  "checked_at": "2026-10-12T21:45:03.650359+00:00",
+  "snapshot": "trial/media@recovery-20261012",
+  "file": "snapshot-recovery-20261012/original.txt",
+  "sha256": "a490782f4e75b01d78f375b774d2a8184364987dde7073bd8fbd30369d7eac37",
+  "operations": [
+    {
+      "user": "drew",
+      "command": "del snapshot-recovery-20261012/original.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "drew",
+      "command": "get snapshot-recovery-20261012/original.txt PRIVATE_RUNTIME/missing.txt",
+      "expected": "NT_STATUS_OBJECT_NAME_NOT_FOUND",
+      "passed": true
+    },
+    {
+      "user": "drew",
+      "command": "get snapshot-recovery-20261012/original.txt PRIVATE_RUNTIME/recovered-drew.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "kodi",
+      "command": "get snapshot-recovery-20261012/original.txt PRIVATE_RUNTIME/recovered-kodi.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "kodi",
+      "command": "put PRIVATE_RUNTIME/snapshot-later.txt snapshot-recovery-20261012/original.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "kodi",
+      "command": "del snapshot-recovery-20261012/original.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "kodi",
+      "command": "put PRIVATE_RUNTIME/snapshot-later.txt snapshot-recovery-20261012/kodi-forbidden.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "drew",
+      "command": "put PRIVATE_RUNTIME/snapshot-later.txt snapshot-recovery-20261012/drew-write-check.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "drew",
+      "command": "rename snapshot-recovery-20261012/drew-write-check.txt snapshot-recovery-20261012/drew-renamed.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "drew",
+      "command": "del snapshot-recovery-20261012/drew-renamed.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "kodi",
+      "command": "get snapshot-recovery-20261012/original.txt PRIVATE_RUNTIME/recovered-final.txt",
+      "expected": "success",
+      "passed": true
+    }
+  ],
+  "recovery": {
+    "snapshot": "trial/media@recovery-20261012",
+    "sha256": "a490782f4e75b01d78f375b774d2a8184364987dde7073bd8fbd30369d7eac37",
+    "acl_equal": true,
+    "uid": 3000,
+    "gid": 0,
+    "existing_demo_files_unchanged": 2,
+    "post_snapshot_file_preserved": true
+  }
+}

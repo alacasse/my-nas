@@ -1,0 +1,140 @@
+{
+  "before_rebuild": {
+    "state": "RUNNING",
+    "containers": [
+      {
+        "id": "f443d738ca4f8662d806e624ca20138e49bde96d48ffc9edce4e957083bb5f2b",
+        "service_name": "redis",
+        "image": "sha256:f84b0c4678011602b9b98c227a4dcd5468bf8b088b02fdd4165cb7758bad8058",
+        "port_config": [
+          {
+            "container_port": 6379,
+            "protocol": "tcp",
+            "host_ports": [
+              {
+                "host_port": 16379,
+                "host_ip": "10.0.2.15"
+              }
+            ]
+          }
+        ],
+        "state": "running",
+        "volume_mounts": [
+          {
+            "source": "/mnt/trial/appdata/redis-trial",
+            "destination": "/data",
+            "mode": "",
+            "type": "bind"
+          }
+        ]
+      }
+    ]
+  },
+  "cold_backup": {
+    "sha256": "d15682133dc2b7c2f86d0b8b259f83b4740a07ce2a588d8f36165beb973f4de3",
+    "bytes": 10240,
+    "files": {
+      "appendonlydir/appendonly.aof.1.base.rdb": "f4828f107aa7c366c9aa75dbf6fcb761f7aec7367ab925f93d5099fe1fc32748",
+      "appendonlydir/appendonly.aof.manifest": "ca465c5845ad4d4c0a2b4cda8853efeb9423cb4242a4eaaa5ecbaa00a4e75492",
+      "appendonlydir/appendonly.aof.1.incr.aof": "e655d8c129278deeb7e9fd2d38da1e4ea83ebfcd988affdd4dae262596a7c6d9"
+    }
+  },
+  "recreated": {
+    "state_at_job_end": "DEPLOYING",
+    "container_ids": [
+      "390941cff97dfff5af9d56ecb02a2e8ec68ae295de917b234d2f9a075b88ee99"
+    ],
+    "host_data_hashes_preserved": true,
+    "compose_sha256": "30ee57123324307e12ff3a555244b5dc573a1814c49efb47a769a4a9f71ee176"
+  },
+  "empty_control_app_state": "RUNNING",
+  "restored": {
+    "archive_sha256": "d15682133dc2b7c2f86d0b8b259f83b4740a07ce2a588d8f36165beb973f4de3",
+    "all_data_file_hashes_equal": true,
+    "files": 3
+  },
+  "final": {
+    "app_name": "redis-trial",
+    "custom_app": true,
+    "state": "RUNNING",
+    "container_id": "935bf6c4f4545481fef14595b20d4ef8651f3788ea193097351fe13eed8ea9c3",
+    "health": "healthy",
+    "image": "sha256:f84b0c4678011602b9b98c227a4dcd5468bf8b088b02fdd4165cb7758bad8058",
+    "user": "999:1000",
+    "binds": [
+      {
+        "source": "/mnt/trial/appdata/redis-trial",
+        "destination": "/data",
+        "mode": "",
+        "type": "bind"
+      }
+    ],
+    "ports": [
+      {
+        "container_port": 6379,
+        "protocol": "tcp",
+        "host_ports": [
+          {
+            "host_port": 16379,
+            "host_ip": "10.0.2.15"
+          }
+        ]
+      }
+    ]
+  },
+  "docker": {
+    "status": {
+      "description": "Application(s) are currently running",
+      "status": "RUNNING"
+    },
+    "pool": "trial",
+    "enable_image_updates": false
+  },
+  "network": {
+    "ipv4gateway": "10.0.2.2",
+    "nameserver1": ""
+  },
+  "pool_status": [
+    {
+      "name": "trial",
+      "status": "ONLINE"
+    }
+  ],
+  "checked_at": "2026-10-12T21:49:39.664395+00:00",
+  "after_restart": {
+    "endpoint": "127.0.0.1:16379",
+    "key": "truenas-trial:synthetic-note",
+    "value": "DONNEE FICTIVE - TrueNAS Compose Git - 2026-10-12",
+    "sha256": "84cef5ed583ddd02fab52a296777b97895b9cf55a7e5a191dceda4b13be67ec8",
+    "aof_enabled": true,
+    "aof_last_write_status": "ok"
+  },
+  "after_recreate": {
+    "endpoint": "127.0.0.1:16379",
+    "key": "truenas-trial:synthetic-note",
+    "value": "DONNEE FICTIVE - TrueNAS Compose Git - 2026-10-12",
+    "sha256": "84cef5ed583ddd02fab52a296777b97895b9cf55a7e5a191dceda4b13be67ec8",
+    "aof_enabled": true,
+    "aof_last_write_status": "ok"
+  },
+  "after_restore": {
+    "endpoint": "127.0.0.1:16379",
+    "key": "truenas-trial:synthetic-note",
+    "value": "DONNEE FICTIVE - TrueNAS Compose Git - 2026-10-12",
+    "sha256": "84cef5ed583ddd02fab52a296777b97895b9cf55a7e5a191dceda4b13be67ec8",
+    "aof_enabled": true,
+    "aof_last_write_status": "ok"
+  },
+  "empty_control": {
+    "expected_failure": true,
+    "error": "Persistent test value is missing or different",
+    "exit_code": 1
+  },
+  "image_archive": {
+    "source": "docker.io/library/redis:7.4-alpine",
+    "source_index_digest": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+    "sha256": "f3b1989bc9a23995bef27071d68595f72f582299626f72d48c2ab591fdb60c44",
+    "bytes": 39888384
+  },
+  "redis_version": "7.4.11"
+}

@@ -70,7 +70,7 @@ Les comptes, le pool et le partage sont enregistrés sur les disques de la VM ; 
 - [Résultats des 29 opérations SMB](inventory/truenas-vm-smb-tests-2026-10-12.json).
 - [Démarrage, arrêt et périmètre de la VM](truenas-vm-trial.md).
 
-Cet essai valide les droits SMB des deux comptes avec le client Fedora installé. Il ne valide pas encore la connexion depuis Windows ou la Shield, la lecture vidéo dans Kodi, les performances du NAS, les snapshots ni une restauration après panne. Les anciens partages et comptes OMV restent inchangés.
+Cet essai valide les droits SMB des deux comptes avec le client Fedora installé. Il ne valide pas encore la connexion depuis Windows ou la Shield, la lecture vidéo dans Kodi, les performances du NAS ni une restauration après panne. La récupération ciblée et ses droits sont désormais validés dans [l’essai snapshot](truenas-snapshot-trial.md). Les anciens partages et comptes OMV restent inchangés.
 
 Les recettes non secrètes et résultats sont suivis dans Git. Cela ne remplace pas une sauvegarde des disques virtuels, des données ou un export privé de configuration TrueNAS.
 

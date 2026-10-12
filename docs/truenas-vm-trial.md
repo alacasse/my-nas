@@ -4,6 +4,8 @@ Préparation du 12 octobre 2026, autorisée pour découvrir TrueNAS avant de cho
 
 **Essai en cours :** TrueNAS est installé et démarré. Le compte administrateur a été configuré par l'utilisateur. Un pool `trial` et un partage SMB `media` ont ensuite été créés dans la VM : [test des accès drew en lecture/écriture et Kodi en lecture seule](truenas-smb-trial.md), avec 29 opérations SMB conformes. Aucun mot de passe administrateur n'a été lu ; les comptes SMB ont leurs propres identifiants de test privés.
 
+Les essais suivants sont terminés : [récupération ciblée depuis un snapshot](truenas-snapshot-trial.md) et [Custom App Compose/Git avec restauration de données](truenas-compose-trial.md). TrueNAS répond à ces besoins dans la VM ; aucune migration matérielle n’est décidée.
+
 ## Environnement
 
 | Élément | Configuration de l'essai |
@@ -17,6 +19,7 @@ Préparation du 12 octobre 2026, autorisée pour découvrir TrueNAS avant de cho
 | Réseau | Réseau utilisateur QEMU, `restrict=on`, IPv6 désactivé ; aucun pont sur le LAN. |
 | Interface Web | `http://127.0.0.1:18080` ou `https://127.0.0.1:18443` depuis Fedora seulement. |
 | Partage SMB de test | `127.0.0.1:18445` vers le port 445 invité, accessible depuis Fedora seulement. |
+| Application Redis | `127.0.0.1:16379` vers le port 16379 invité ; usage fictif uniquement. |
 | Console | VNC sur `127.0.0.1:5959`, socket série privé `serial.sock`, socket QMP privé `qmp.sock`. |
 
 Les disques QCOW2 grossissent avec leur contenu : les 96 Gio virtuels ne sont pas préalloués. Prévoir aussi environ 2,34 Go pour l'ISO. Tous ces fichiers reposent sur le même stockage physique Fedora : cet essai ne mesure ni les performances du NAS, ni la tolérance à une panne physique, ni SMART.
@@ -58,7 +61,7 @@ Le mode `--installer` n'attache que le disque système virtuel et l'ISO. Il sert
 4. **Automatisation** : évaluer l'API et la possibilité de conserver les recettes de configuration dans Git, puis préparer une petite application Compose.
 5. **Décision** : retenir TrueNAS seulement si l'administration, l'automatisation et la récupération sont suffisamment simples. La migration du pool existant reste un chantier séparé.
 
-L'accès SMB depuis Windows ou la Shield n'est pas exposé. Le catalogue Apps, les téléchargements d'images Docker, les mises à jour et les services externes ne fonctionnent pas avec cette isolation. Leur essai demandera une étape réseau dédiée conservant la protection du LAN, ou des images de test transférées explicitement. Une absence de catalogue dans cette VM ne démontre pas une panne de TrueNAS.
+L'accès SMB depuis Windows ou la Shield n'est pas exposé. Le catalogue Apps, les téléchargements directs d'images Docker, les mises à jour et les services externes ne fonctionnent pas avec cette isolation. L'essai Custom App a utilisé une image téléchargée sur Fedora et transférée explicitement. Après accord de l'utilisateur, la passerelle virtuelle invitée `10.0.2.2` a été ajoutée par API pour satisfaire Apps, sans retirer `restrict=on` ni ouvrir Internet. Une absence de catalogue dans cette VM ne démontre pas une panne de TrueNAS.
 
 ## État de validation
 
@@ -75,7 +78,7 @@ Vérifications effectuées le 12 octobre 2026, jusqu'à 21 h 04 UTC environ :
 
 Commande de validation du lanceur : `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_truenas_vm.py`.
 
-Complément du même jour : pool de données et partage SMB créés via l'API locale, droits des comptes testés depuis Fedora. Voir le [rapport SMB](truenas-smb-trial.md). Pas encore validés : snapshots/restauration, applications Compose, automatisation distante authentifiée et récupération après panne. L'essai ne constitue donc pas encore une validation de migration ni de reconstruction du NAS.
+Complément du même jour : pool de données et partage SMB créés via l'API locale, droits des comptes testés depuis Fedora. Voir le [rapport SMB](truenas-smb-trial.md). Compléments terminés : snapshots/récupération ciblée et application Compose avec persistance, reconstruction et restauration à froid. Restent non validées : automatisation distante authentifiée et récupération après panne/réinstallation complète. L'essai ne constitue donc pas encore une validation de migration ni de reconstruction du NAS.
 
 ## Sources
 

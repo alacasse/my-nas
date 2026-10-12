@@ -71,7 +71,7 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(len(set(serials)), 5)
         self.assertNotIn(str(VM.ISO), " ".join(args))
 
-    def test_network_exposes_only_loopback_web_and_smb_ports(self):
+    def test_network_exposes_only_loopback_trial_ports(self):
         for installer in (False, True):
             with self.subTest(installer=installer), patch.object(VM, "binary", return_value="qemu"):
                 args = VM.command(installer)
@@ -82,6 +82,7 @@ class SafetyTests(unittest.TestCase):
                 "hostfwd=tcp:127.0.0.1:18080-:80",
                 "hostfwd=tcp:127.0.0.1:18443-:443",
                 "hostfwd=tcp:127.0.0.1:18445-:445",
+                "hostfwd=tcp:127.0.0.1:16379-:16379",
             ])
 
     def test_external_backing_and_wrong_size_rejected(self):

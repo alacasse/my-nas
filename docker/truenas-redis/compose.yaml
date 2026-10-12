@@ -1,0 +1,38 @@
+# VM locale isolée uniquement. Image importée hors ligne, identifiant immuable.
+services:
+  redis:
+    image: sha256:f84b0c4678011602b9b98c227a4dcd5468bf8b088b02fdd4165cb7758bad8058
+    pull_policy: never
+    user: "999:1000"
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - always
+      - --save
+      - ""
+      - --protected-mode
+      - "no"
+    restart: unless-stopped
+    ports:
+      # IP privée de l'invité QEMU; Fedora expose seulement 127.0.0.1:16379.
+      - "10.0.2.15:16379:6379"
+    volumes:
+      - type: bind
+        source: /mnt/trial/appdata/redis-trial
+        target: /data
+        bind:
+          create_host_path: false
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
