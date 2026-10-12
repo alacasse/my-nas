@@ -1,6 +1,8 @@
 # Suivi Git et reconstruction du NAS OMV
 
-Direction retenue le 12 octobre 2026 : conserver OMV pour administrer le NAS, gérer les applications avec des fichiers Docker Compose et conserver dans Git ce qui permet de les reconstruire. Portainer est exclu du socle prévu. Son éventuelle désinstallation reste une opération distincte sur le NAS.
+Direction initialement retenue le 12 octobre 2026 : conserver OMV pour administrer le NAS, gérer les applications avec des fichiers Docker Compose et conserver dans Git ce qui permet de les reconstruire. Portainer est exclu du socle prévu. Son éventuelle désinstallation reste une opération distincte sur le NAS.
+
+Choix de plateforme rouvert ensuite par l'utilisateur : explorer les solutions NAS actuelles et la possibilité de développer un projet open source réutilisable avant de décider. Voir le [comparatif et les pistes de projet](nas-alternatives-sources-2026-10-12.md). OMV + Compose reste un scénario de référence ; ni sa migration ni le remplacement par Kubernetes ne sont décidés à ce stade. Les besoins de conservation des données, de suivi Git et de récupération restent valables.
 
 Cette note définit la cible. Elle ne constitue ni un inventaire vérifié de la configuration actuelle ni une procédure de restauration déjà testée. Les anciens documents Ubuntu, Kubernetes et Flux décrivent une autre architecture et ne sont pas le mode opératoire de cette cible.
 
@@ -100,7 +102,7 @@ Un essai sur une machine ou une VM isolée, avec des données de test, devra con
 
 ## Prochaine étape
 
-L'[inventaire en lecture seule](omv-inventory-2026-10-12.md) et la vérification Kodi permettent de proposer le socle ci-dessus. Préparer maintenant la version OMV cible et une procédure de reconstruction tenant compte des sauvegardes, de ZFS et du retour arrière, avant de produire les fichiers Compose de la première application. Réévaluer l'accès invité au partage `config` avant d'y placer des secrets applicatifs. L'affectation du SSD reste une décision séparée.
+L'[inventaire en lecture seule](omv-inventory-2026-10-12.md) et la vérification Kodi permettent de proposer le socle ci-dessus. Comparer d'abord les plateformes NAS actuelles et le périmètre d'un éventuel projet open source, puis choisir la plateforme. Préparer ensuite sa version cible et une procédure de reconstruction tenant compte des sauvegardes, de ZFS et du retour arrière, avant de produire les fichiers de déploiement de la première application. Réévaluer l'accès invité au partage `config` avant d'y placer des secrets applicatifs. L'affectation du SSD reste une décision séparée.
 
 ## Références
 

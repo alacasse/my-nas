@@ -2,7 +2,8 @@
 
 ## Direction actuelle
 
-- [Suivi Git et reconstruction du NAS OMV](omv-compose-recovery.md) : direction retenue le 12 octobre 2026, OMV + Docker Compose, sans Portainer dans le socle prévu. Inventaire et restauration à valider.
+- [Comparatif NAS et projet open source](nas-alternatives-sources-2026-10-12.md) : choix de plateforme rouvert le 12 octobre 2026 ; explorer solution existante et projet personnel avant de décider.
+- [Suivi Git et reconstruction du NAS OMV](omv-compose-recovery.md) : scénario de référence OMV + Docker Compose, sans Portainer dans le socle prévu. Plateforme à réévaluer ; inventaire et restauration à valider.
 - [Inventaire du 12 octobre 2026](omv-inventory-2026-10-12.md) : relevé actuel OMV, stockage, partages et conteneurs, complété par le collecteur privilégié ; JSON filtré et limites de restauration.
 - [Accès temporaire à l'inventaire privilégié](temporary-inventory-access.md) : installation manuelle d'un collecteur limité, expiration après 48 heures et retrait de son autorisation.
 
