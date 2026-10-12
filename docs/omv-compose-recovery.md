@@ -108,7 +108,7 @@ Un essai sur une machine ou une VM isolée, avec des données de test, devra con
 
 Le 12 octobre, les essais locaux ont validé une [récupération ciblée avec ACL](truenas-snapshot-trial.md) et une [Custom App Compose/Git](truenas-compose-trial.md) : persistance après redémarrage, suppression/recréation depuis le YAML, puis restauration de la donnée depuis une archive à froid exportée sur Fedora. Un contrôle avec des données absentes échoue malgré une app démarrée. Les preuves restent limitées à la VM ; sauvegardes indépendantes, reprise après réinstallation et migration matérielle ne sont pas validées. Aucun choix de migration ni changement du NAS actuel.
 
-L’[essai d’import représentatif](truenas-import-trial.md) a ensuite confirmé que TrueNAS accepte le partage d’un simple dossier `media` dans le dataset racine importé. Les UID/GID sont conservés et doivent être associés volontairement aux comptes cibles. La politique Drew en modification/Kodi en lecture a été appliquée au partage de test. Cette fixture ne reproduit pas les ACL inconnues ni toutes les fonctionnalités du pool réel.
+L’[essai d’import représentatif](truenas-import-trial.md) a ensuite confirmé que TrueNAS accepte le partage d’un simple dossier `media` dans le dataset racine importé. Les UID/GID sont conservés et doivent être associés volontairement aux comptes cibles. La politique Drew en modification/Kodi en lecture a été appliquée au partage de test. Après arrêt/démarrage propre de la VM, le pool revient automatiquement, les 13 entrées préexistantes restent identiques et 28 contrôles SMB passent sans réappliquer les droits. Cette fixture ne reproduit pas les ACL inconnues ni toutes les fonctionnalités du pool réel.
 
 ## Prochaine étape
 

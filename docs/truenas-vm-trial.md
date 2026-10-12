@@ -6,7 +6,7 @@ Préparation du 12 octobre 2026, autorisée pour découvrir TrueNAS avant de cho
 
 Les essais suivants sont terminés : [récupération ciblée depuis un snapshot](truenas-snapshot-trial.md) et [Custom App Compose/Git avec restauration de données](truenas-compose-trial.md). TrueNAS répond à ces besoins dans la VM ; aucune migration matérielle n’est décidée.
 
-L’[essai d’import ZFS représentatif](truenas-import-trial.md) est également terminé : pool jetable `nas` importé, partage du dossier racine `media` accepté et droits SMB vérifiés. **L’état courant exige `start --import-trial`** pour retrouver les quatre disques supplémentaires de ce pool.
+L’[essai d’import ZFS représentatif](truenas-import-trial.md) est également terminé : pool jetable `nas` importé, partage du dossier racine `media` accepté et droits SMB vérifiés, y compris après arrêt/démarrage propre de la VM. **L’état courant exige `start --import-trial`** pour retrouver les quatre disques supplémentaires de ce pool.
 
 ## Environnement
 

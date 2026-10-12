@@ -1,0 +1,205 @@
+{
+  "checked_at": "2026-10-12T22:16:11.858421+00:00",
+  "endpoint": "127.0.0.1:18445",
+  "share": "import-media",
+  "operations": [
+    {
+      "user": "import-kodi",
+      "command": "get access-check-20261012/lecture.txt PRIVATE_RUNTIME/reboot-persisted.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "get prive-drew-fictif.txt PRIVATE_RUNTIME/reboot-private.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get prive-drew-fictif.txt PRIVATE_RUNTIME/reboot-private-denied.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "returncode": 1,
+      "passed": true
+    },
+    {
+      "user": "drew",
+      "command": "ls",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "returncode": 1,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "ls",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "get movies/film-fictif.txt PRIVATE_RUNTIME/import-drew-film-fictif.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "get tv/episode-fictif.txt PRIVATE_RUNTIME/import-drew-episode-fictif.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "get music/piste-fictive.txt PRIVATE_RUNTIME/import-drew-piste-fictive.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "ls",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get movies/film-fictif.txt PRIVATE_RUNTIME/import-kodi-film-fictif.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get tv/episode-fictif.txt PRIVATE_RUNTIME/import-kodi-episode-fictif.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get music/piste-fictive.txt PRIVATE_RUNTIME/import-kodi-piste-fictive.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "mkdir reboot-access-check-20261012",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "put PRIVATE_RUNTIME/import-write.txt reboot-access-check-20261012/lecture.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "put PRIVATE_RUNTIME/import-write.txt tv/drew-write-check.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "rename tv/drew-write-check.txt tv/drew-renamed.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "del tv/drew-renamed.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "put PRIVATE_RUNTIME/import-write.txt reboot-access-check-20261012/lecture.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get reboot-access-check-20261012/lecture.txt PRIVATE_RUNTIME/import-read-after.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "put PRIVATE_RUNTIME/import-write.txt kodi-forbidden.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "returncode": 1,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "put PRIVATE_RUNTIME/import-write.txt reboot-access-check-20261012/forbidden.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "returncode": 1,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "put PRIVATE_RUNTIME/import-write.txt reboot-access-check-20261012/lecture.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "returncode": 1,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "put PRIVATE_RUNTIME/import-write.txt music/piste-fictive.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "returncode": 1,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "mkdir reboot-access-check-20261012/forbidden-dir",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "rename reboot-access-check-20261012/lecture.txt reboot-access-check-20261012/renamed.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "returncode": 1,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "del reboot-access-check-20261012/lecture.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get reboot-access-check-20261012/lecture.txt PRIVATE_RUNTIME/import-read-final.txt",
+      "expected": "success",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "user": "anonymous",
+      "command": "ls",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "returncode": 1,
+      "passed": true
+    }
+  ],
+  "operation_count": 28,
+  "all_passed": true
+}

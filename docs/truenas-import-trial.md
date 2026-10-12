@@ -56,9 +56,38 @@ Cette ACL filtre **le partage SMB**. Les modes locaux restent larges sur plusieu
 
 Les nouveaux secrets restent dans `.local/truenas-vm/import-test-credentials.json`, `import-drew.auth` et `import-kodi.auth`, fichiers privés `0600` exclus de Git. Le rapport public ne contient aucune valeur d'identifiant secret.
 
+## Redémarrage après import — vérifié
+
+Un arrêt ACPI propre suivi d’un démarrage avec les neuf disques a été effectué le 12 octobre 2026. Le `boot_id` passe de `d6d27d8d-155c-4a4d-996f-c47bdc379e37` à `67e789b4-b870-4c5c-ae00-c17debebcd56`. Le pool `nas` revient automatiquement ONLINE, avec le même GUID `3300004347723734437` et le chemin `/mnt/nas` : aucune réimportation, recréation de compte ou réapplication d’ACL n’a été nécessaire.
+
+Les [relevés avant/après](inventory/truenas-vm-import-reboot-state-2026-10-12.json) et les [28 contrôles SMB](inventory/truenas-vm-import-reboot-smb-2026-10-12.json) établissent :
+
+- Les 13 entrées présentes avant l’arrêt sont identiques après démarrage : les 11 entrées originales et le répertoire/fichier ajoutés au premier essai SMB. La comparaison inclut contenu SHA-256, UID/GID, modes, ACL POSIX numériques et empreintes des attributs étendus ; elle ne porte pas sur les horodatages.
+- Les deux pools, les quatre comptes de laboratoire, les noms/chemins/activation des partages, l’ACL de `import-media` et le snapshot `trial/media@recovery-20261012` sont conservés. Le fichier du premier essai SMB est relu identique par `import-kodi`.
+- Sur `import-media`, `import-drew` peut lire son fichier privé, créer, écraser, renommer et supprimer les fichiers fictifs de contrôle. `import-kodi` peut lire les fichiers publics ; ses sept tentatives de mutation et la lecture du fichier privé sont refusées. Le compte `drew` UID 3000, absent de cette ACL de partage, et l’accès anonyme sont refusés. Les 28 opérations sont conformes.
+- Après ces mutations de test, les 13 entrées préexistantes restent identiques. Seuls le nouveau répertoire `media/reboot-access-check-20261012` et son fichier fictif `lecture.txt` sont conservés en supplément.
+- Redis répond avec la valeur fictive attendue et AOF actif, sans redéploiement manuel. Cela reste une vérification complémentaire ; les 28 opérations concernent le partage importé, pas une répétition complète de la matrice du partage `media` initial.
+- QMP retrouve exactement les neuf QCOW2 privés attendus. Les arguments du processus correspondent au lanceur revu : `restrict=on`, `ipv6=off`, cinq écoutes exclusivement sur `127.0.0.1`. Les disques et écoutes correspondent à la preuve d’isolation de l’essai précédent.
+
+Commandes de cycle exécutées depuis la racine du dépôt :
+
+```bash
+python3 scripts/truenas-vm.py status
+python3 scripts/truenas-vm.py stop
+python3 scripts/truenas-vm.py status  # attendre stopped
+python3 scripts/truenas-vm.py start --import-trial
+python3 scripts/truenas-redis-check.py
+```
+
+Le premier démarrage a été refusé par la garde de mémoire : environ 8 Gio disponibles, pour un minimum de 10 Gio. Après libération de mémoire par l’utilisateur, environ 13 Gio étaient disponibles et la même commande a réussi. Ni la garde, ni les 8 Gio/2 vCPU de la VM, ni son isolation n’ont été modifiés. Aucun service Fedora n’a été arrêté par l’agent.
+
+Les relevés invités utilisent la console locale et `midclt call` en lecture (`pool.query`, `sharing.smb.query`, `sharing.smb.getacl`, `user.query`, `pool.snapshot.query`), plus `getfacl`, les métadonnées et empreintes des seuls fichiers fictifs. Les scripts de collecte restent dans le dossier privé : `reboot-guest-check.py`, `reboot-isolation.py`, `reboot-smb-check.py`, `reboot-summarize.py`. La matrice publique consigne chaque commande SMB, son résultat et le code de retour ; `PRIVATE_RUNTIME` représente ce dossier privé. Les identifiants sont lus avec `smbclient -A`, jamais affichés. Pour répéter la matrice, choisir un nouveau nom de répertoire fictif : sa création volontairement exclusive rend la recette non idempotente. Ne pas relancer la fixture de création du pool.
+
+La comparaison avant/après et la revue indépendante des preuves complètent la validation ; aucun code suivi n’a changé pendant cet essai. Il s’agit d’un arrêt/démarrage propre, pas d’une coupure brutale ni d’une réinstallation.
+
 ## Limites et reprise
 
-La VM reste active avec neuf disques et les pools `trial` et `nas` ONLINE. Le pool synthétique et les preuves sont conservés pour inspection. La prochaine vérification utile est sa persistance après redémarrage, puis la relecture et la matrice des droits SMB. Ce redémarrage n'a pas encore été réalisé après l'import.
+La VM reste active avec neuf disques et les pools `trial` et `nas` ONLINE. Le pool synthétique et les preuves sont conservés pour inspection. La persistance après arrêt/démarrage propre et les droits SMB sont maintenant vérifiés. La reprise après réinstallation demeure à tester.
 
 Si la VM est arrêtée, la reprendre depuis la racine du dépôt avec `python3 scripts/truenas-vm.py start --import-trial` : le démarrage standard attache seulement cinq disques et ne présente pas les quatre disques du pool `nas`. Ne pas relancer la recette `--create` : les gardes refusent l'état désormais existant et aucune réinitialisation n'est attendue.
 
