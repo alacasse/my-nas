@@ -1,6 +1,6 @@
 # Accès temporaire à l'inventaire privilégié
 
-Les scripts sont préparés localement et ne sont pas encore installés sur le NAS. L'utilisateur active cet accès depuis sa session root. Il autorise `drew` à exécuter sans mot de passe un collecteur précis, sans argument, pour compléter l'inventaire OMV et Docker. Il ne donne pas de nouvelle autorisation générale d'exécuter des commandes root.
+Accès activé par l'utilisateur le 12 octobre 2026, puis vérifié par une collecte réussie à 19 h 46 UTC. Il autorise `drew` à exécuter sans mot de passe un collecteur précis, sans argument, pour compléter l'inventaire OMV et Docker. Il ne donne pas de nouvelle autorisation générale d'exécuter des commandes root.
 
 ## Portée
 
@@ -40,7 +40,7 @@ La règle est vérifiée par `visudo`, publiée comme fichier complet et suivie 
 
 ## Utilisation et expiration
 
-L'agent pourra ensuite exécuter par sa connexion SSH existante :
+L'agent peut exécuter par sa connexion SSH existante, jusqu'à l'expiration :
 
 ```bash
 sudo -n /usr/local/libexec/nas-readonly-inventory/collect
@@ -71,6 +71,6 @@ rmdir -- /usr/local/libexec/nas-readonly-inventory
 
 Vérifications locales : syntaxe Python, empreinte attendue, exclusion de secrets sur une configuration synthétique, résolution des références de partages, rejet d'identifiants Docker invalides, refus des arguments, expiration avant toute collecte et analyse de la règle par `visudo`. Une revue indépendante contrôle la restriction des privilèges et les chemins d'échec de l'installation.
 
-Ces vérifications ne remplacent pas le contrôle de l'autorisation effective et de la sortie Docker sur le NAS après activation. Aucun test root réel ni installation sur le NAS n'a été effectué à ce stade.
+Après activation, l'appel non interactif a réussi sur le NAS : sections OMV et Docker sans erreur, six conteneurs sans troncature et marqueur de sauvegarde présent. La sortie filtrée est conservée dans [le relevé JSON](inventory/omv-docker-2026-10-12.json). Cette validation du chemin autorisé ne constitue ni un test de restauration ni un essai exhaustif des refus de la politique sudo sur le NAS. L'heure exacte d'expiration n'a pas été relevée ; le programme la calcule à partir de l'instant d'installation et refuse la collecte après 48 heures.
 
 Références : [syntaxe sudoers et arguments](https://www.sudo.ws/docs/man/1.9.5/sudoers.man/), [validation avec visudo](https://www.sudo.ws/docs/man/visudo.man/).

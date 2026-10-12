@@ -1,0 +1,311 @@
+{
+  "observed_at": "2026-10-12T19:46:30.734739+00:00",
+  "omv": {
+    "shared_folders": [
+      {
+        "name": "media",
+        "reldirpath": "media/",
+        "mountpoint": "/nas"
+      },
+      {
+        "name": "config",
+        "reldirpath": "config/",
+        "mountpoint": "/nas"
+      },
+      {
+        "name": "movies",
+        "reldirpath": "media/movies/",
+        "mountpoint": "/nas"
+      },
+      {
+        "name": "tv",
+        "reldirpath": "media/tv/",
+        "mountpoint": "/nas"
+      },
+      {
+        "name": "music",
+        "reldirpath": "media/music/",
+        "mountpoint": "/nas"
+      }
+    ],
+    "services": {
+      "smb": {
+        "enable": "1",
+        "workgroup": "WORKGROUP",
+        "minprotocol": "SMB2",
+        "shares": [
+          {
+            "enable": "1",
+            "guest": "allow",
+            "readonly": "0",
+            "browseable": "1",
+            "inheritacls": "1",
+            "inheritpermissions": "0",
+            "shared_folder": {
+              "name": "media",
+              "reldirpath": "media/",
+              "mountpoint": "/nas"
+            }
+          },
+          {
+            "enable": "1",
+            "guest": "only",
+            "readonly": "0",
+            "browseable": "1",
+            "inheritacls": "1",
+            "inheritpermissions": "0",
+            "shared_folder": {
+              "name": "config",
+              "reldirpath": "config/",
+              "mountpoint": "/nas"
+            }
+          }
+        ]
+      },
+      "nfs": {
+        "enable": "1",
+        "versions": "3,4,4.1,4.2",
+        "shares": [
+          {
+            "client": "192.168.50.0/24",
+            "options": "ro",
+            "shared_folder": {
+              "name": "movies",
+              "reldirpath": "media/movies/",
+              "mountpoint": "/nas"
+            }
+          },
+          {
+            "client": "192.168.50.0/24",
+            "options": "ro",
+            "shared_folder": {
+              "name": "tv",
+              "reldirpath": "media/tv/",
+              "mountpoint": "/nas"
+            }
+          }
+        ]
+      },
+      "ssh": {
+        "enable": "1",
+        "port": "22",
+        "shares": []
+      }
+    },
+    "cron_jobs": []
+  },
+  "docker": {
+    "containers": [
+      {
+        "name": "/GPhotoSync",
+        "image_ref": "gilesknap/gphotos-sync:latest",
+        "image_id": "sha256:35126d2a54c031ff40def2aad03e311f9eda6d696d09c26ff1c4a0971fc4fe62",
+        "state": "exited",
+        "restart": {
+          "Name": "unless-stopped",
+          "MaximumRetryCount": 0
+        },
+        "network_mode": "bridge",
+        "ports": {},
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/nas/media/photos/gsync",
+            "Destination": "/storage",
+            "RW": true
+          },
+          {
+            "Type": "bind",
+            "Source": "/nas/config/gsync",
+            "Destination": "/config",
+            "RW": true
+          }
+        ],
+        "privileged": false,
+        "user": "",
+        "readonly_rootfs": false
+      },
+      {
+        "name": "/Kodi",
+        "image_ref": "linuxserver/kodi-headless:latest",
+        "image_id": "sha256:a7fc79f42006a12047b94ee3e6d5141381b4b0351cb1795cd42cfb33929cddc9",
+        "state": "exited",
+        "restart": {
+          "Name": "unless-stopped",
+          "MaximumRetryCount": 0
+        },
+        "network_mode": "bridge",
+        "ports": {
+          "8080/tcp": [
+            {
+              "HostIp": "",
+              "HostPort": "8080"
+            }
+          ],
+          "9090/tcp": [
+            {
+              "HostIp": "",
+              "HostPort": "9090"
+            }
+          ]
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/nas/config/kodi",
+            "Destination": "/config/.kodi",
+            "RW": true
+          }
+        ],
+        "privileged": false,
+        "user": "",
+        "readonly_rootfs": false
+      },
+      {
+        "name": "/PhpMyAdmin",
+        "image_ref": "phpmyadmin/phpmyadmin:latest",
+        "image_id": "sha256:59a7d846a0a9c505b983fd51ff8238694b413e0df75bc981fdcf9a33e616f0fe",
+        "state": "running",
+        "restart": {
+          "Name": "unless-stopped",
+          "MaximumRetryCount": 0
+        },
+        "network_mode": "bridge",
+        "ports": {
+          "80/tcp": [
+            {
+              "HostIp": "",
+              "HostPort": "8095"
+            }
+          ]
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/nas/config/phpmyadmin/config",
+            "Destination": "/etc/phpmyadmin/config.user.inc.php",
+            "RW": true
+          }
+        ],
+        "privileged": false,
+        "user": "",
+        "readonly_rootfs": false
+      },
+      {
+        "name": "/MariaDB",
+        "image_ref": "lscr.io/linuxserver/mariadb:latest",
+        "image_id": "sha256:0d93b86d22bd279d0c7e4f2527215da1c9174e0b15dda5e3e64a31d96a682d5a",
+        "state": "running",
+        "restart": {
+          "Name": "unless-stopped",
+          "MaximumRetryCount": 0
+        },
+        "network_mode": "bridge",
+        "ports": {
+          "3306/tcp": [
+            {
+              "HostIp": "",
+              "HostPort": "3306"
+            }
+          ]
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/nas/config/mariadb",
+            "Destination": "/config",
+            "RW": true
+          }
+        ],
+        "privileged": false,
+        "user": "",
+        "readonly_rootfs": false
+      },
+      {
+        "name": "/Plex",
+        "image_ref": "lscr.io/linuxserver/plex:latest",
+        "image_id": "sha256:c08791491a43b830e2991abe0389ae355dccdbb6adae834c66116a90a00cc3db",
+        "state": "exited",
+        "restart": {
+          "Name": "unless-stopped",
+          "MaximumRetryCount": 0
+        },
+        "network_mode": "host",
+        "ports": {},
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/nas/config/plex",
+            "Destination": "/config",
+            "RW": true
+          },
+          {
+            "Type": "bind",
+            "Source": "/nas/media/movies",
+            "Destination": "/movies",
+            "RW": true
+          },
+          {
+            "Type": "bind",
+            "Source": "/nas/media/music",
+            "Destination": "/music",
+            "RW": true
+          },
+          {
+            "Type": "bind",
+            "Source": "/nas/media/tv",
+            "Destination": "/tv",
+            "RW": true
+          }
+        ],
+        "privileged": false,
+        "user": "",
+        "readonly_rootfs": false
+      },
+      {
+        "name": "/portainer",
+        "image_ref": "portainer/portainer-ce",
+        "image_id": "sha256:0df02179156afbf727443d0be50e8b9cdab8c044050691517539cea2e3ed01fd",
+        "state": "running",
+        "restart": {
+          "Name": "unless-stopped",
+          "MaximumRetryCount": 0
+        },
+        "network_mode": "bridge",
+        "ports": {
+          "8000/tcp": [
+            {
+              "HostIp": "",
+              "HostPort": "8000"
+            }
+          ],
+          "9000/tcp": [
+            {
+              "HostIp": "",
+              "HostPort": "9000"
+            }
+          ]
+        },
+        "mounts": [
+          {
+            "Type": "volume",
+            "Source": "/var/lib/docker/volumes/portainer_data/_data",
+            "Destination": "/data",
+            "RW": true
+          },
+          {
+            "Type": "bind",
+            "Source": "/var/run/docker.sock",
+            "Destination": "/var/run/docker.sock",
+            "RW": true
+          }
+        ],
+        "privileged": false,
+        "user": "",
+        "readonly_rootfs": false
+      }
+    ],
+    "truncated": false
+  },
+  "backup_verification_marker_exists": true
+}

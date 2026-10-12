@@ -1,8 +1,8 @@
 # Inventaire OMV et Docker du 12 octobre 2026
 
-Premier état de référence pour la reconstruction OMV + Compose décrite dans [le plan de récupération](omv-compose-recovery.md). Relevés SSH en lecture seule le 12 octobre 2026, vers 19 h 31–34 UTC (15 h 31–34 à Montréal). Aucun réglage, conteneur, paquet ou fichier du NAS n'a été modifié.
+Premier état de référence pour la reconstruction OMV + Compose décrite dans [le plan de récupération](omv-compose-recovery.md). Relevés SSH en lecture seule le 12 octobre 2026, vers 19 h 31–34 UTC, complétés par le collecteur privilégié à partir de 19 h 46 UTC (15 h 46 à Montréal). L'utilisateur a installé l'accès temporaire ; les collectes n'ont modifié aucun service, conteneur, paquet ni réglage de stockage.
 
-Les sections OMV, stockage, réseau et partages contiennent des observations actuelles. Le tableau des conteneurs provient explicitement d'un export privé du **7 octobre 2026** ; il ne constitue pas un état Docker actuel. Aucun contenu média, secret, environnement de conteneur, numéro de série ou export brut n'est ajouté au dépôt.
+Les observations privilégiées actuelles sont conservées dans [le relevé JSON filtré](inventory/omv-docker-2026-10-12.json), avec son horodatage précis. Elles remplacent les métadonnées Docker historiques du 7 octobre utilisées dans la première version de cette note. Aucun contenu média, secret, environnement de conteneur, numéro de série ou export brut n'est ajouté au dépôt.
 
 ## Système observé
 
@@ -53,6 +53,8 @@ La topologie RAIDZ1 et le rôle du SSD L2ARC ont été étudiés précédemment 
 
 Les deux partages ont `create mask=0664` et `directory mask=0775`. Il s'agit de paramètres Samba observés ; les ACL complètes et les droits effectifs depuis les clients n'ont pas été contrôlés. L'accès invité et les permissions existantes doivent être réévalués avant d'être reproduits.
 
+La configuration interne OMV précise `guest=allow` pour `media` et `guest=only` pour `config`, tous deux avec `readonly=0`. Le service SMB utilise `WORKGROUP` et un protocole minimal `SMB2`. Les cinq dossiers partagés déclarés dans OMV sont `media`, `config`, `movies`, `tv` et `music`, tous sur `/nas`. Le dossier `music` correspond à `/nas/media/music/` ; sa déclaration ne signifie pas qu'un partage réseau distinct est actif.
+
 | Export NFS | Source montée | Clients autorisés | Options relevées hors identifiant d'export |
 | --- | --- | --- | --- |
 | `/export/movies` | `/nas/media/movies` | `192.168.50.0/24` | `ro,subtree_check,insecure,crossmnt` |
@@ -60,6 +62,8 @@ Les deux partages ont `create mask=0664` et `directory mask=0775`. Il s'agit de 
 | `/export` | racine NFS | `192.168.50.0/24` | `ro,fsid=0,root_squash,no_subtree_check` |
 
 Les bind mounts locaux des deux répertoires sont en lecture/écriture, alors que leurs exports NFS sont en lecture seule. La présence de SMB et NFS sur le serveur ne prouve pas le protocole actuellement utilisé par Kodi ; aucun contrôle du client Shield n'a été réalisé ici.
+
+OMV déclare les versions NFS `3,4,4.1,4.2` et le service SSH activé sur le port 22.
 
 ## Identités et permissions observées
 
@@ -80,13 +84,13 @@ Ces identités servent à interpréter les propriétaires des fichiers. Leur pr�
 | `/export/tv` | `2775` | `1001:100` |
 | `/var/lib/docker` | `0710` | `0:0` |
 
-## Docker observé et inventaire historique
+## Docker observé avec le collecteur privilégié
 
-Aujourd'hui, le socket Docker refuse l'accès au compte SSH. Des processus `portainer` et `mariadbd` sont présents et trois processus `containerd-shim` sont comptés. Cela ne suffit pas à établir les noms, les images et les paramètres des conteneurs actuels. Les ports TCP 3306, 8000, 8095 et 9000 sont en écoute sur toutes les adresses IPv4/IPv6 ; leur attribution actuelle aux conteneurs n'a pas été vérifiée.
+Le compte SSH n'a toujours pas d'accès direct au socket Docker. La commande sudo limitée au collecteur a toutefois réussi et fournit maintenant les métadonnées des six conteneurs, sans troncature. Trois sont actifs et trois sont arrêtés. Les ports TCP 3306, 8000, 8095 et 9000 ont aussi été observés en écoute sur toutes les adresses IPv4/IPv6 lors du relevé initial.
 
-Le tableau suivant est extrait, avec sélection de champs, de `inventory/containers.jsonl` et `inventory/container-mounts.jsonl` dans l'archive privée `omv-config-20261007T195219Z`. Les variables d'environnement, commandes et labels ne sont pas repris. Tous les montages listés étaient en lecture/écriture.
+Le tableau suivant provient du relevé privilégié actuel. Les variables d'environnement, commandes et labels ne sont pas repris. Tous les montages listés sont en lecture/écriture.
 
-| Conteneur au 7 octobre | Image déclarée | État au 7 octobre | Montage hôte → conteneur |
+| Conteneur | Image déclarée | État au 12 octobre | Montage hôte → conteneur |
 | --- | --- | --- | --- |
 | `MariaDB` | `lscr.io/linuxserver/mariadb:latest` | running | `/nas/config/mariadb` → `/config` |
 | `PhpMyAdmin` | `phpmyadmin/phpmyadmin:latest` | running | `/nas/config/phpmyadmin/config` → `/etc/phpmyadmin/config.user.inc.php` |
@@ -95,21 +99,25 @@ Le tableau suivant est extrait, avec sélection de champs, de `inventory/contain
 | `Kodi` | `linuxserver/kodi-headless:latest` | exited | `/nas/config/kodi` → `/config/.kodi` |
 | `GPhotoSync` | `gilesknap/gphotos-sync:latest` | exited | `/nas/config/gsync` → `/config` ; `/nas/media/photos/gsync` → `/storage` |
 
-Dans cet export, MariaDB publiait 3306→3306, PhpMyAdmin 8095→80, Portainer 8000→8000 et 9000→9000 en IPv4/IPv6. Ces références d'images sont mutables : elles ne garantissent pas de retrouver les mêmes logiciels. Les digests, politiques de redémarrage, dépendances, paramètres non secrets et réseaux complets restent à relever si un service doit être reconstruit. Aucun fichier Compose exécutable n'est déduit de cet inventaire incomplet.
+Les liaisons de ports configurées sont MariaDB 3306→3306, PhpMyAdmin 8095→80, Portainer 8000→8000 et 9000→9000. Le conteneur Kodi arrêté a aussi 8080→8080 et 9090→9090 configurés ; cela ne signifie pas que ces ports sont actuellement en écoute.
+
+Tous les conteneurs ont la politique `unless-stopped`, `privileged=false`, `readonly_rootfs=false` et un champ utilisateur Docker vide. Plex utilise le réseau `host` ; les cinq autres le mode `bridge`. Ces champs ne constituent pas un inventaire complet des droits internes ou des connexions réseau.
+
+Les identifiants SHA-256 des images locales sont enregistrés dans le JSON. Les références déclarées restent mutables (`latest` ou tag absent) ; les digests de registre utilisables pour récupérer les mêmes images n'ont pas été collectés. Les dépendances, paramètres applicatifs non secrets, réseaux complets et données nécessaires restent à préciser pour chaque service retenu. Aucun fichier Compose exécutable n'est déduit de cet inventaire incomplet.
 
 Portainer est exclu de la cible, mais son processus est toujours présent sur le NAS : rien n'a été désinstallé. Les anciens conteneurs documentés ici ne sont pas automatiquement retenus pour la reconstruction. Le service de téléchargement prévu dans `nas-downloads` reste un projet distinct ; cet inventaire ne prouve aucun déploiement de cette cible.
 
 ## Sauvegardes et limites de récupération
 
-Le fichier `/var/lib/nas-files-backup/status` indique : `2026-10-08T02:19:37-04:00 TERMINE ET VERIFIE`, pour la copie média du 7 octobre sur le disque USB. La lecture du répertoire de destination est refusée au compte SSH ; le marqueur `VERIFIED.txt` n'a donc pas pu être contrôlé. Aucun parcours, recalcul d'empreintes ou test de restauration des médias n'a été effectué. Le statut est une preuve du résultat annoncé par le script, pas une nouvelle vérification du contenu.
+Le fichier `/var/lib/nas-files-backup/status` indique : `2026-10-08T02:19:37-04:00 TERMINE ET VERIFIE`, pour la copie média du 7 octobre sur le disque USB. Le collecteur privilégié confirme maintenant la présence de `/mnt/backup-inspection/nas-files-2026-10-07/VERIFIED.txt`. Aucun parcours, recalcul d'empreintes, lecture du contenu de ce marqueur ou test de restauration des médias n'a été effectué. Le statut et le marqueur étayent le résultat annoncé par le script, sans constituer une nouvelle vérification du contenu sauvegardé.
 
 L'archive privée de configuration du 7 octobre est lisible localement hors du dépôt. Elle permet l'extraction des métadonnées historiques ci-dessus. Sa présence ne garantit pas une sauvegarde complète des données applicatives ou des secrets, et son empreinte n'a pas été recalculée ici.
 
-Les timers système ont été listés, mais ni la configuration des tâches OMV ni l'ensemble des crontabs ne sont accessibles dans ce relevé. La présence d'une ancienne copie terminée ne démontre pas une sauvegarde récurrente.
+Les timers système ont été listés. Le sélecteur de tâches crontab du collecteur n'a retourné aucune entrée OMV ; les autres mécanismes de planification et les crontabs système/utilisateur n'ont pas été inventoriés intégralement. La présence d'une ancienne copie terminée ne démontre pas une sauvegarde récurrente.
 
 ## Méthode reproductible
 
-Relevés par SSH avec le compte existant, sans `sudo`, installation ni écriture distante. Les commandes exécutées comprennent :
+Premier relevé par SSH avec le compte existant, sans `sudo`, installation ni écriture distante. Les commandes exécutées comprennent :
 
 ```text
 dpkg-query -W -f='${Package}\t${Version}\t${db:Status-Status}\n' openmediavault* docker-ce docker-compose docker-compose-plugin zfsutils-linux
@@ -128,8 +136,10 @@ systemctl list-timers --all --no-pager --no-legend
 
 `testparm` a été répété pour les six paramètres du tableau SMB et les deux partages ; `systemctl show` pour Docker, Samba, NFS, SSH et le service de copie. Les montages ont été sélectionnés dans `/proc/self/mountinfo`, les comptes via `pwd`/`grp`, les modes via `stat`, les exports via `/etc/exports`. Seuls les champs pertinents ont été conservés dans cette note.
 
+Après activation manuelle de [l'accès limité](temporary-inventory-access.md), deux appels à `sudo -n /usr/local/libexec/nas-readonly-inventory/collect` ont confirmé le fonctionnement puis produit le JSON enregistré. Le collecteur lit des champs OMV autorisés, utilise un format Docker fixe et vérifie uniquement la présence du marqueur de sauvegarde. Aucun shell root général n'a été utilisé par l'agent.
+
 ## Prochaine étape limitée
 
-Pour compléter l'état réel, obtenir une lecture privilégiée avec filtrage des champs OMV et Docker manquants, sans collecte d'environnements ni de secrets. Le compte actuel n'a pas ces accès ; aucune permission n'a été élargie.
+Le socle d'inventaire OMV et Docker est maintenant établi. Avant de déployer des secrets applicatifs, réévaluer le partage `config` accessible aux invités et ses permissions. Préserver les chemins et UID/GID utiles, sans reproduire automatiquement les anciens privilèges.
 
 Ensuite, retenir un premier service souhaité, définir sa configuration Compose, ses données et sa sauvegarde, puis préparer une restauration isolée. La suppression des anciens services et toute intervention sur le NAS restent des opérations distinctes. Ce dépôt contient désormais un état de référence partiel, pas encore un système de reconstruction validé.

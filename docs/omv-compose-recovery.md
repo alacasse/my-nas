@@ -45,7 +45,7 @@ Un essai sur une machine ou une VM isolée, avec des données de test, devra con
 
 ## Prochaine étape
 
-Un [premier inventaire en lecture seule](omv-inventory-2026-10-12.md) est disponible. Compléter les champs OMV et Docker qui nécessitent des accès privilégiés, puis comparer l'existant aux services que l'on souhaite réellement conserver. Ajouter ensuite les fichiers Compose et les procédures de récupération service par service. L'affectation du SSD reste une décision séparée.
+L'[inventaire en lecture seule](omv-inventory-2026-10-12.md) inclut maintenant les champs OMV et Docker du collecteur privilégié et un relevé JSON filtré. Comparer l'existant aux services que l'on souhaite réellement conserver, puis définir leurs fichiers Compose et leurs procédures de récupération. Réévaluer l'accès invité au partage `config` avant d'y placer des secrets applicatifs. L'affectation du SSD reste une décision séparée.
 
 ## Références
 
