@@ -2,6 +2,9 @@
 
 ## Direction actuelle
 
+- **[Point de reprise TrueNAS](truenas-next-steps.md)** : à lire en premier. Essais jugés suffisants, TrueNAS privilégié pour la préparation ; preuves, VM conservée, limites, sauvegardes et décisions avant une migration qui reste non autorisée.
+- [Import et redémarrage du pool jetable](truenas-import-trial.md) : organisation du NAS reproduite, données et droits conservés après redémarrage, 28 contrôles SMB conformes.
+- [Récupération ciblée depuis un snapshot](truenas-snapshot-trial.md) et [Custom App Compose/Git](truenas-compose-trial.md) : récupération de fichiers, reconstruction du service et restauration de sa donnée testées séparément.
 - [Droits du partage SMB dans la VM](truenas-smb-trial.md) : `drew` en lecture/écriture, `kodi` en lecture seule, 29 opérations de test vérifiées depuis Fedora.
 - [Essai local de TrueNAS en VM](truenas-vm-trial.md) : VM jetable isolée sur Fedora, sans accès au NAS ; commandes et critères d'évaluation.
 - [OMV et TrueNAS actuels](omv-truenas-comparison-2026-10-12.md) : OMV 8.5.11 et TrueNAS CE 25.10.7 ; Docker, ZFS, récupération et contraintes de migration pour le NAS existant.
@@ -12,7 +15,7 @@
 
 ## Documentation de l'ancienne architecture
 
-Les documents ci-dessous concernent le précédent projet Ubuntu / Kubernetes et ne constituent pas la procédure de reconstruction de la cible OMV.
+Les documents ci-dessous concernent le précédent projet Ubuntu / Kubernetes et ne constituent pas la procédure de reconstruction de la cible actuellement évaluée.
 
 - `os-rebuild.md`: notes for reinstalling Ubuntu 24.04.3 LTS and importing ZFS pool (to be added).
 - `operations.md`: runbooks, troubleshooting, etc.

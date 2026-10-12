@@ -1,5 +1,7 @@
 # Suivi Git et reconstruction du NAS OMV
 
+**Point de reprise après les essais TrueNAS :** voir [la synthèse pour la suite](truenas-next-steps.md). L’utilisateur juge les essais suffisants ; TrueNAS est la cible privilégiée pour préparer une migration récupérable, sans autorisation de bascule. Les paragraphes suivants conservent l’historique des choix et les besoins de reconstruction.
+
 Direction initialement retenue le 12 octobre 2026 : conserver OMV pour administrer le NAS, gérer les applications avec des fichiers Docker Compose et conserver dans Git ce qui permet de les reconstruire. Portainer est exclu du socle prévu. Son éventuelle désinstallation reste une opération distincte sur le NAS.
 
 Choix de plateforme rouvert ensuite par l'utilisateur : explorer les solutions NAS actuelles et la possibilité de développer un projet open source réutilisable avant de décider. Voir le [comparatif et les pistes de projet](nas-alternatives-sources-2026-10-12.md). OMV + Compose reste un scénario de référence ; ni sa migration ni le remplacement par Kubernetes ne sont décidés à ce stade. Les besoins de conservation des données, de suivi Git et de récupération restent valables.
