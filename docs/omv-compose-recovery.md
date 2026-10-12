@@ -4,6 +4,30 @@ Direction retenue le 12 octobre 2026 : conserver OMV pour administrer le NAS, g�
 
 Cette note définit la cible. Elle ne constitue ni un inventaire vérifié de la configuration actuelle ni une procédure de restauration déjà testée. Les anciens documents Ubuntu, Kubernetes et Flux décrivent une autre architecture et ne sont pas le mode opératoire de cette cible.
 
+## Services et usages retenus
+
+Précisions de l'utilisateur du 12 octobre 2026 : Plex n'est pas utilisé ; l'utilité de Kodi headless n'est pas identifiée ; l'essai GPhotoSync n'a pas été concluant. Le besoin de conserver sur le NAS une copie des photos et vidéos Google reste souhaité pour plus tard.
+
+| Élément | Place dans la reconstruction |
+| --- | --- |
+| Portainer | Exclu du socle ; gestion des applications par fichiers Compose et agent. |
+| Plex | Exclu : aucun usage déclaré. |
+| Kodi headless sur le NAS | Non retenu pour le socle ; aucun besoin identifié de mise à jour centralisée d'une bibliothèque partagée. Le Kodi de la Shield reste distinct. |
+| Ancien conteneur GPhotoSync | Non retenu ; conserver le besoin de sauvegarde Google Photos, avec une méthode à réévaluer. |
+| Sauvegarde des photos et vidéos Google | Usage futur souhaité : récupération initiale, ajouts ultérieurs et vérification de la copie locale. |
+
+Ces choix concernent la cible. Ils ne déclenchent aucune suppression de conteneur, de configuration, de base ou de photos existantes.
+
+Kodi headless servait notamment à actualiser une bibliothèque Kodi partagée via MySQL sans garder un lecteur allumé. L'image LinuxServer présente dans l'inventaire est abandonnée. [Documentation du projet](https://github.com/linuxserver-archive/docker-kodi-headless)
+
+### Sauvegarde Google Photos à préparer ultérieurement
+
+Le projet `gilesknap/gphotos-sync` est archivé. Depuis mars 2025, la Library API limite la consultation aux médias créés par l'application, ce qui remet en cause l'ancienne méthode d'accès global à la photothèque. Cela ne démontre pas la cause de l'échec historique de l'essai utilisateur. [Projet](https://github.com/gilesknap/gphotos-sync), [changements Google](https://developers.google.com/photos/support/updates)
+
+Piste proposée : commencer par Google Takeout. Google documente un export ponctuel et des exports tous les deux mois pendant un an, avec une option pour les données Photos nouvelles ou modifiées lorsque Photos est le seul produit sélectionné. Conserver aussi les fichiers JSON de métadonnées. L'acheminement vers le NAS et le degré d'automatisation restent à valider ; la planification de l'export ne garantit pas sa récupération automatique. [Aide Google](https://support.google.com/accounts/answer/3024190?hl=fr)
+
+Critères proposés : vérifier l'intégrité des archives, la présence de photos et vidéos lisibles, la conservation des métadonnées et une seconde copie hors du NAS. Le stockage local doit préserver les fichiers déjà sauvegardés même s'ils sont ensuite supprimés chez Google. Volume total, fréquence souhaitée et méthode de récupération restent inconnus. Aucune connexion au compte Google, export, installation ou opération sur les photos n'a été effectuée.
+
 ## Ce que Git doit conserver
 
 | Périmètre | Contenu à suivre |
