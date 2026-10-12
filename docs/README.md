@@ -2,6 +2,7 @@
 
 ## Direction actuelle
 
+- [OMV et TrueNAS actuels](omv-truenas-comparison-2026-10-12.md) : OMV 8.5.11 et TrueNAS CE 25.10.7 ; Docker, ZFS, récupération et contraintes de migration pour le NAS existant.
 - [Comparatif NAS et projet open source](nas-alternatives-sources-2026-10-12.md) : choix de plateforme rouvert le 12 octobre 2026 ; explorer solution existante et projet personnel avant de décider.
 - [Suivi Git et reconstruction du NAS OMV](omv-compose-recovery.md) : scénario de référence OMV + Docker Compose, sans Portainer dans le socle prévu. Plateforme à réévaluer ; inventaire et restauration à valider.
 - [Inventaire du 12 octobre 2026](omv-inventory-2026-10-12.md) : relevé actuel OMV, stockage, partages et conteneurs, complété par le collecteur privilégié ; JSON filtré et limites de restauration.

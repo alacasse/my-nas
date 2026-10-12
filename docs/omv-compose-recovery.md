@@ -4,6 +4,8 @@ Direction initialement retenue le 12 octobre 2026 : conserver OMV pour administr
 
 Choix de plateforme rouvert ensuite par l'utilisateur : explorer les solutions NAS actuelles et la possibilité de développer un projet open source réutilisable avant de décider. Voir le [comparatif et les pistes de projet](nas-alternatives-sources-2026-10-12.md). OMV + Compose reste un scénario de référence ; ni sa migration ni le remplacement par Kubernetes ne sont décidés à ce stade. Les besoins de conservation des données, de suivi Git et de récupération restent valables.
 
+Précision suivante : démarrer avec Docker Compose et garder Kubernetes pour un apprentissage ultérieur. Le temps de préparation et de maintenance compte davantage que construire un socle maison. Le [comparatif ciblé OMV / TrueNAS](omv-truenas-comparison-2026-10-12.md) maintient les deux solutions intégrées en contention, sans décision de migration.
+
 Cette note définit la cible. Elle ne constitue ni un inventaire vérifié de la configuration actuelle ni une procédure de restauration déjà testée. Les anciens documents Ubuntu, Kubernetes et Flux décrivent une autre architecture et ne sont pas le mode opératoire de cette cible.
 
 ## Services et usages retenus
