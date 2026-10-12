@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-10-12T22:07:54.677952+00:00",
+  "restrict": true,
+  "qemu_ipv6": false,
+  "host_listeners": [
+    "127.0.0.1:16379",
+    "127.0.0.1:18443",
+    "127.0.0.1:18445",
+    "127.0.0.1:18080",
+    "127.0.0.1:5959"
+  ],
+  "disks": [
+    {
+      "file": "boot.qcow2",
+      "virtual_size": 34359738368,
+      "format": "qcow2"
+    },
+    {
+      "file": "data-1.qcow2",
+      "virtual_size": 17179869184,
+      "format": "qcow2"
+    },
+    {
+      "file": "data-2.qcow2",
+      "virtual_size": 17179869184,
+      "format": "qcow2"
+    },
+    {
+      "file": "data-3.qcow2",
+      "virtual_size": 17179869184,
+      "format": "qcow2"
+    },
+    {
+      "file": "data-4.qcow2",
+      "virtual_size": 17179869184,
+      "format": "qcow2"
+    },
+    {
+      "file": "import-1.qcow2",
+      "virtual_size": 4294967296,
+      "format": "qcow2"
+    },
+    {
+      "file": "import-2.qcow2",
+      "virtual_size": 4294967296,
+      "format": "qcow2"
+    },
+    {
+      "file": "import-3.qcow2",
+      "virtual_size": 4294967296,
+      "format": "qcow2"
+    },
+    {
+      "file": "import-4.qcow2",
+      "virtual_size": 4294967296,
+      "format": "qcow2"
+    }
+  ],
+  "old_snapshot_file_sha256_confirmed": true,
+  "redis_value_after_vm_restart_confirmed": true
+}

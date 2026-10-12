@@ -1,0 +1,338 @@
+{
+  "source": {
+    "fixture_only": true,
+    "creation_argv": [
+      "zpool",
+      "create",
+      "-R",
+      "/mnt/import-fixture",
+      "-o",
+      "cachefile=none",
+      "-o",
+      "compatibility=openzfs-2.0-linux",
+      "-o",
+      "ashift=12",
+      "-O",
+      "acltype=posixacl",
+      "-O",
+      "xattr=sa",
+      "-O",
+      "primarycache=metadata",
+      "-O",
+      "secondarycache=all",
+      "-O",
+      "recordsize=1M",
+      "-O",
+      "compression=off",
+      "-O",
+      "atime=off",
+      "nas",
+      "raidz1",
+      "/dev/disk/by-id/virtio-import-trial-1",
+      "/dev/disk/by-id/virtio-import-trial-2",
+      "/dev/disk/by-id/virtio-import-trial-3",
+      "/dev/disk/by-id/virtio-import-trial-4"
+    ],
+    "compatibility_profile": "# Features supported by OpenZFS 2.0 on Linux\nallocation_classes\nasync_destroy\nbookmark_v2\nbookmark_written\nbookmarks\ndevice_rebuild\ndevice_removal\nedonr\nembedded_data\nempty_bpobj\nenabled_txg\nencryption\nextensible_dataset\nfilesystem_limits\nhole_birth\nlarge_blocks\nlarge_dnode\nlivelist\nlog_spacemap\nlz4_compress\nmulti_vdev_crash_dump\nobsolete_counts\nproject_quota\nredacted_datasets\nredaction_bookmarks\nresilver_defer\nsha512\nskein\nspacemap_histogram\nspacemap_v2\nuserobj_accounting\nzpool_checkpoint\nzstd_compress\n",
+    "zfs_version": "zfs-2.3.9-1\nzfs-kmod-2.3.9-1",
+    "guid": "3300004347723734437",
+    "properties": "mountpoint\t/mnt/import-fixture/nas\tdefault\nacltype\tposix\tlocal\naclmode\tdiscard\tdefault\naclinherit\trestricted\tdefault\nxattr\ton\tlocal\nprimarycache\tmetadata\tlocal\nsecondarycache\tall\tlocal\nrecordsize\t1048576\tlocal\ncompression\toff\tlocal\natime\toff\tlocal\nsharenfs\toff\tdefault\nsharesmb\toff\tdefault",
+    "features": "compatibility\topenzfs-2.0-linux\nfeature@async_destroy\tenabled\nfeature@empty_bpobj\tenabled\nfeature@lz4_compress\tactive\nfeature@multi_vdev_crash_dump\tenabled\nfeature@spacemap_histogram\tactive\nfeature@enabled_txg\tactive\nfeature@hole_birth\tactive\nfeature@extensible_dataset\tactive\nfeature@embedded_data\tactive\nfeature@bookmarks\tenabled\nfeature@filesystem_limits\tenabled\nfeature@large_blocks\tenabled\nfeature@large_dnode\tenabled\nfeature@sha512\tenabled\nfeature@skein\tenabled\nfeature@edonr\tenabled\nfeature@userobj_accounting\tactive\nfeature@encryption\tenabled\nfeature@project_quota\tactive\nfeature@device_removal\tenabled\nfeature@obsolete_counts\tenabled\nfeature@zpool_checkpoint\tenabled\nfeature@spacemap_v2\tactive\nfeature@allocation_classes\tenabled\nfeature@resilver_defer\tenabled\nfeature@bookmark_v2\tenabled\nfeature@redaction_bookmarks\tenabled\nfeature@redacted_datasets\tenabled\nfeature@bookmark_written\tenabled\nfeature@log_spacemap\tactive\nfeature@livelist\tenabled\nfeature@device_rebuild\tenabled\nfeature@zstd_compress\tenabled\nfeature@draid\tdisabled\nfeature@zilsaxattr\tdisabled\nfeature@head_errlog\tdisabled\nfeature@blake3\tdisabled\nfeature@block_cloning\tdisabled\nfeature@vdev_zaps_v2\tdisabled\nfeature@redaction_list_spill\tdisabled\nfeature@raidz_expansion\tdisabled\nfeature@fast_dedup\tdisabled\nfeature@longname\tdisabled\nfeature@large_microzap\tdisabled",
+    "files": {
+      ".": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "acl": "user::rwx\ngroup::r-x\nother::r-x",
+        "xattrs": {}
+      },
+      "config": {
+        "uid": 100,
+        "gid": 100,
+        "mode": "0o2777",
+        "acl": "user::rwx\ngroup::rwx\nother::rwx",
+        "xattrs": {}
+      },
+      "config/README-fictif.txt": {
+        "uid": 100,
+        "gid": 100,
+        "mode": "0o664",
+        "acl": "user::rw-\ngroup::rw-\nother::r--",
+        "sha256": "243ce7cd7cc388bad349b65034d6d94e38816152599ec4e6414edd0164089e66",
+        "xattrs": {}
+      },
+      "media": {
+        "uid": 0,
+        "gid": 100,
+        "mode": "0o2777",
+        "acl": "user::rwx\ngroup::rwx\nother::rwx",
+        "xattrs": {}
+      },
+      "media/movies": {
+        "uid": 0,
+        "gid": 100,
+        "mode": "0o2777",
+        "acl": "user::rwx\ngroup::rwx\nother::rwx",
+        "xattrs": {}
+      },
+      "media/movies/film-fictif.txt": {
+        "uid": 1001,
+        "gid": 100,
+        "mode": "0o664",
+        "acl": "user::rw-\ngroup::rw-\nother::r--",
+        "sha256": "b564b1f2dadfbd1f47eb44e0627cc4f1939a7a41603d5ad61fead3e6d9be9f70",
+        "xattrs": {
+          "user.import-trial": "de98858e30e441360c33c06443d00e766ff71bc61023965db78eb81aad0d62ae"
+        }
+      },
+      "media/music": {
+        "uid": 1002,
+        "gid": 100,
+        "mode": "0o2775",
+        "acl": "user::rwx\ngroup::rwx\nother::r-x",
+        "xattrs": {}
+      },
+      "media/music/piste-fictive.txt": {
+        "uid": 1002,
+        "gid": 100,
+        "mode": "0o644",
+        "acl": "user::rw-\ngroup::r--\nother::r--",
+        "sha256": "32e3b97d8e1af701fb021deac8733aec95e6c63157bfb611a30027829aa31373",
+        "xattrs": {}
+      },
+      "media/prive-drew-fictif.txt": {
+        "uid": 1001,
+        "gid": 100,
+        "mode": "0o600",
+        "acl": "user::rw-\ngroup::---\nother::---",
+        "sha256": "231e2ddb4583ddaf6a43dddab8c0edafc88847674e08fd9786fdfb63fc9f7eb2",
+        "xattrs": {}
+      },
+      "media/tv": {
+        "uid": 1001,
+        "gid": 100,
+        "mode": "0o2775",
+        "acl": "user::rwx\ngroup::rwx\nother::r-x",
+        "xattrs": {}
+      },
+      "media/tv/episode-fictif.txt": {
+        "uid": 1001,
+        "gid": 100,
+        "mode": "0o664",
+        "acl": "user::rw-\ngroup::rw-\nother::r--",
+        "sha256": "2715af8d7ab7d117b05271c3b080e2c9955b476285671575507d66fb4f9e5074",
+        "xattrs": {}
+      }
+    }
+  },
+  "found": [
+    {
+      "name": "nas",
+      "guid": "3300004347723734437",
+      "status": "ONLINE",
+      "hostname": "truenas"
+    }
+  ],
+  "import_result": "True",
+  "pool": {
+    "id": 2,
+    "name": "nas",
+    "guid": "3300004347723734437",
+    "path": "/mnt/nas",
+    "status": "ONLINE"
+  },
+  "after_import_properties": "mountpoint\t/mnt/nas\tdefault\nacltype\tposix\tlocal\naclmode\tdiscard\tdefault\naclinherit\tdiscard\tlocal\nxattr\ton\tlocal\nprimarycache\tmetadata\tlocal\nsecondarycache\tall\tlocal\nrecordsize\t1048576\tlocal\ncompression\toff\tlocal\natime\toff\tlocal\nsharenfs\toff\tdefault\nsharesmb\toff\tdefault",
+  "after_import_files": {
+    ".": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "acl": "user::rwx\ngroup::r-x\nother::r-x",
+      "xattrs": {}
+    },
+    "config": {
+      "uid": 100,
+      "gid": 100,
+      "mode": "0o2777",
+      "acl": "user::rwx\ngroup::rwx\nother::rwx",
+      "xattrs": {}
+    },
+    "config/README-fictif.txt": {
+      "uid": 100,
+      "gid": 100,
+      "mode": "0o664",
+      "acl": "user::rw-\ngroup::rw-\nother::r--",
+      "sha256": "243ce7cd7cc388bad349b65034d6d94e38816152599ec4e6414edd0164089e66",
+      "xattrs": {}
+    },
+    "media": {
+      "uid": 0,
+      "gid": 100,
+      "mode": "0o2777",
+      "acl": "user::rwx\ngroup::rwx\nother::rwx",
+      "xattrs": {}
+    },
+    "media/movies": {
+      "uid": 0,
+      "gid": 100,
+      "mode": "0o2777",
+      "acl": "user::rwx\ngroup::rwx\nother::rwx",
+      "xattrs": {}
+    },
+    "media/movies/film-fictif.txt": {
+      "uid": 1001,
+      "gid": 100,
+      "mode": "0o664",
+      "acl": "user::rw-\ngroup::rw-\nother::r--",
+      "sha256": "b564b1f2dadfbd1f47eb44e0627cc4f1939a7a41603d5ad61fead3e6d9be9f70",
+      "xattrs": {
+        "user.import-trial": "de98858e30e441360c33c06443d00e766ff71bc61023965db78eb81aad0d62ae"
+      }
+    },
+    "media/music": {
+      "uid": 1002,
+      "gid": 100,
+      "mode": "0o2775",
+      "acl": "user::rwx\ngroup::rwx\nother::r-x",
+      "xattrs": {}
+    },
+    "media/music/piste-fictive.txt": {
+      "uid": 1002,
+      "gid": 100,
+      "mode": "0o644",
+      "acl": "user::rw-\ngroup::r--\nother::r--",
+      "sha256": "32e3b97d8e1af701fb021deac8733aec95e6c63157bfb611a30027829aa31373",
+      "xattrs": {}
+    },
+    "media/prive-drew-fictif.txt": {
+      "uid": 1001,
+      "gid": 100,
+      "mode": "0o600",
+      "acl": "user::rw-\ngroup::---\nother::---",
+      "sha256": "231e2ddb4583ddaf6a43dddab8c0edafc88847674e08fd9786fdfb63fc9f7eb2",
+      "xattrs": {}
+    },
+    "media/tv": {
+      "uid": 1001,
+      "gid": 100,
+      "mode": "0o2775",
+      "acl": "user::rwx\ngroup::rwx\nother::r-x",
+      "xattrs": {}
+    },
+    "media/tv/episode-fictif.txt": {
+      "uid": 1001,
+      "gid": 100,
+      "mode": "0o664",
+      "acl": "user::rw-\ngroup::rw-\nother::r--",
+      "sha256": "2715af8d7ab7d117b05271c3b080e2c9955b476285671575507d66fb4f9e5074",
+      "xattrs": {}
+    }
+  },
+  "metadata_changes": {},
+  "datasets": [
+    {
+      "id": "nas",
+      "acltype": {
+        "parsed": "posix",
+        "rawvalue": "posix",
+        "value": "POSIX",
+        "source": "LOCAL",
+        "source_info": null
+      },
+      "mountpoint": "/mnt/nas"
+    }
+  ],
+  "root_subdir_share": {
+    "accepted": true,
+    "id": 2,
+    "name": "import-media",
+    "path": "/mnt/nas/media",
+    "enabled": true,
+    "readonly": false
+  },
+  "share_acl": {
+    "share_name": "import-media",
+    "share_acl": [
+      {
+        "ae_perm": "CHANGE",
+        "ae_type": "ALLOWED",
+        "ae_who_id": {
+          "id_type": "USER",
+          "id": 1001
+        },
+        "ae_who_str": "import-drew"
+      },
+      {
+        "ae_perm": "READ",
+        "ae_type": "ALLOWED",
+        "ae_who_id": {
+          "id_type": "USER",
+          "id": 1002
+        },
+        "ae_who_str": "import-kodi"
+      }
+    ]
+  },
+  "after_smb_original_entries_unchanged": 11,
+  "users": [
+    {
+      "uid": 3000,
+      "username": "drew",
+      "shell": "/usr/sbin/nologin",
+      "smb": true,
+      "roles": []
+    },
+    {
+      "uid": 3001,
+      "username": "kodi",
+      "shell": "/usr/sbin/nologin",
+      "smb": true,
+      "roles": []
+    },
+    {
+      "uid": 1001,
+      "username": "import-drew",
+      "shell": "/usr/sbin/nologin",
+      "smb": true,
+      "roles": []
+    },
+    {
+      "uid": 1002,
+      "username": "import-kodi",
+      "shell": "/usr/sbin/nologin",
+      "smb": true,
+      "roles": []
+    }
+  ],
+  "pools": [
+    {
+      "name": "trial",
+      "guid": "17073395434178064056",
+      "status": "ONLINE",
+      "path": "/mnt/trial"
+    },
+    {
+      "name": "nas",
+      "guid": "3300004347723734437",
+      "status": "ONLINE",
+      "path": "/mnt/nas"
+    }
+  ],
+  "scrub_tasks": [
+    {
+      "enabled": true,
+      "pool_name": "trial"
+    },
+    {
+      "enabled": true,
+      "pool_name": "nas"
+    }
+  ],
+  "existing_media_snapshot": [
+    {
+      "id": "trial/media@recovery-20261012"
+    }
+  ],
+  "checked_at": "2026-10-12T22:07:06.108330+00:00",
+  "fixture_rerun_refused_before_creation": true
+}

@@ -19,6 +19,7 @@ RUNTIME = ROOT / ".local" / "truenas-vm"
 ISO = RUNTIME / "TrueNAS-SCALE-25.10.7.iso"
 DISKS = [(RUNTIME / "boot.qcow2", 32)] + [
     (RUNTIME / f"data-{n}.qcow2", 16) for n in range(1, 5)]
+IMPORT_DISKS = [(RUNTIME / f"import-{n}.qcow2", 4) for n in range(1, 5)]
 QMP = RUNTIME / "qmp.sock"
 SERIAL = RUNTIME / "serial.sock"
 PID = RUNTIME / "qemu.pid"
@@ -77,8 +78,8 @@ def verify_iso():
         raise RuntimeError("ISO checksum mismatch")
 
 
-def verify_disks(qemu_img):
-    for path, size in DISKS:
+def verify_disks(qemu_img, disks=None):
+    for path, size in DISKS if disks is None else disks:
         regular(path)
         info = json.loads(run([qemu_img, "info", "--output=json", str(path)]))
         if (info.get("format") != "qcow2" or info.get("virtual-size") != size * 1024**3
@@ -151,12 +152,17 @@ def stale_artifacts():
             path.unlink()
 
 
-def prepare():
+def prepare(import_trial=False):
     if running() is not None:
         raise RuntimeError("Stop VM before preparing images")
-    verify_iso()
+    if not import_trial:
+        verify_iso()
     qemu_img = binary("qemu-img")
-    for path, size in DISKS:
+    disks = IMPORT_DISKS if import_trial else DISKS
+    # Validate existing files before creating any additional images.
+    verify_disks(qemu_img, [(path, size) for path, size in disks
+                            if path.exists() or path.is_symlink()])
+    for path, size in disks:
         if path.exists() or path.is_symlink():
             regular(path)
             continue
@@ -177,11 +183,13 @@ def prepare():
                 if (current.st_dev, current.st_ino) == (reserved.st_dev, reserved.st_ino):
                     path.unlink()
             raise
-    verify_disks(qemu_img)
+    verify_disks(qemu_img, disks)
     print(f"Prepared local images in {RUNTIME}")
 
 
-def command(installer):
+def command(installer, import_trial=False):
+    if installer and import_trial:
+        raise RuntimeError("Import trial disks cannot be attached to the installer")
     args = [binary("qemu-system-x86_64"), "-name", "truenas-local-trial",
             "-enable-kvm", "-machine", "q35", "-cpu", "host", "-smp", "2", "-m", "8192",
             "-display", "none", "-vnc", "127.0.0.1:59", "-daemonize",
@@ -189,18 +197,23 @@ def command(installer):
             "-serial", f"unix:{SERIAL},server=on,wait=off",
             "-netdev", "user,id=net0,restrict=on,ipv6=off,hostfwd=tcp:127.0.0.1:18080-:80,hostfwd=tcp:127.0.0.1:18443-:443,hostfwd=tcp:127.0.0.1:18445-:445,hostfwd=tcp:127.0.0.1:16379-:16379",
             "-device", "virtio-net-pci,netdev=net0", "-boot", "order=d" if installer else "order=c"]
-    for index, (path, _) in enumerate(DISKS[:1] if installer else DISKS):
+    disks = DISKS[:1] if installer else DISKS + (IMPORT_DISKS if import_trial else [])
+    for index, (path, _) in enumerate(disks):
+        serial = (f"trial-disk-{index}" if index < len(DISKS)
+                  else f"import-trial-{index - len(DISKS) + 1}")
         args.extend(["-drive", f"file={path},format=qcow2,if=none,id=disk{index}",
-                     "-device", f"virtio-blk-pci,drive=disk{index},serial=trial-disk-{index}"])
+                     "-device", f"virtio-blk-pci,drive=disk{index},serial={serial}"])
     if installer:
         args.extend(["-drive", f"file={ISO},media=cdrom,readonly=on,format=raw"])
     return args
 
 
-def start(installer, dry_run):
+def start(installer, dry_run, import_trial=False):
+    if installer and import_trial:
+        raise RuntimeError("Import trial disks cannot be attached to the installer")
     if running() is not None:
         raise RuntimeError("VM already running")
-    verify_disks(binary("qemu-img"))
+    verify_disks(binary("qemu-img"), DISKS + (IMPORT_DISKS if import_trial else []))
     if installer:
         verify_iso()
     if not os.access("/dev/kvm", os.R_OK | os.W_OK):
@@ -212,7 +225,7 @@ def start(installer, dry_run):
     for path in (PID, SERIAL):
         if path.is_symlink():
             raise RuntimeError(f"Symlink forbidden: {path}")
-    args = command(installer)
+    args = command(installer, import_trial)
     if dry_run:
         print(json.dumps(args, indent=2))
         return
@@ -225,8 +238,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("prepare")
+    sub.add_parser("prepare-import")
     launch = sub.add_parser("start")
     launch.add_argument("--installer", action="store_true")
+    launch.add_argument("--import-trial", action="store_true")
     launch.add_argument("--dry-run", action="store_true")
     sub.add_parser("status")
     sub.add_parser("stop")
@@ -235,8 +250,10 @@ def main():
         with locked():
             if args.action == "prepare":
                 prepare()
+            elif args.action == "prepare-import":
+                prepare(import_trial=True)
             elif args.action == "start":
-                start(args.installer, args.dry_run)
+                start(args.installer, args.dry_run, args.import_trial)
             elif args.action == "status":
                 print(json.dumps(running() or {"status": "stopped"}))
             else:

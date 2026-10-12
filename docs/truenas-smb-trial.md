@@ -62,7 +62,7 @@ Les deux fichiers d'authentification sont également privés et exclus de Git. L
 
 Le lanceur conserve `restrict=on`, IPv6 désactivé et ajoute uniquement `127.0.0.1:18445` vers le port 445 invité. La même redirection a été ajoutée à chaud par QMP ; aucun redémarrage n'a été nécessaire. `ss` confirme l'écoute locale exclusive. Aucun pont réseau, règle de pare-feu hôte ou partage du NAS n'a été modifié.
 
-Les comptes, le pool et le partage sont enregistrés sur les disques de la VM ; la redirection figure dans le lanceur pour les prochains démarrages. La persistance après redémarrage n'a pas été retestée pendant cet essai. Les sept tests du lanceur passent et une revue indépendante des modifications et de la procédure a été effectuée.
+Les comptes, le pool et le partage sont enregistrés sur les disques de la VM ; la redirection figure dans le lanceur pour les prochains démarrages. La persistance après redémarrage n'a pas été retestée pendant cet essai initial. Lors de l’[essai d’import suivant](truenas-import-trial.md), la VM a été redémarrée et le fichier récupéré depuis le snapshot a été relu par Kodi avec une empreinte identique. Les sept tests du lanceur passent et une revue indépendante des modifications et de la procédure a été effectuée.
 
 ## Preuves et limites
 

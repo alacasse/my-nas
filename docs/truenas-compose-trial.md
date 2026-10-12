@@ -56,7 +56,7 @@ docker compose -f docker/truenas-redis/compose.yaml config --quiet
 python3 scripts/truenas-redis-check.py
 ```
 
-Si la VM est arrêtée, la démarrer avec `scripts/truenas-vm.py start`. Le lanceur conserve désormais la redirection Redis. Pour la VM déjà active pendant l'essai, elle a été ajoutée par QMP avec `hostfwd_add net0 tcp:127.0.0.1:16379-:16379`.
+Si la VM est arrêtée, la démarrer avec `scripts/truenas-vm.py start --import-trial` pour l’état courant incluant le pool de l’[essai d’import](truenas-import-trial.md). Le lanceur conserve désormais la redirection Redis. Pour la VM déjà active pendant l'essai, elle a été ajoutée par QMP avec `hostfwd_add net0 tcp:127.0.0.1:16379-:16379`.
 
 Sur une VM d'essai reconstruite, retrouver d'abord le pool, le partage et les comptes selon les [prérequis SMB](truenas-smb-trial.md). Ne jamais lancer une recréation de pool sur des disques contenant les données à récupérer. Dans la VM, vérifier les états avant les opérations :
 
@@ -166,9 +166,9 @@ Ne pas supprimer le dataset. L'essai a comparé les empreintes de données aprè
 
 **Oui, TrueNAS répond aux deux besoins dans cette VM** : récupération ciblée avec ACL, et services gérés par Apps à partir d'un Compose conservé dans Git. La reconstruction et la restauration de la donnée ont été prouvées séparément. L'interface donne accès à l'état, aux journaux, au shell et aux volumes de la Custom App.
 
-La sauvegarde exportée est hors VM, mais reste sur le même stockage physique Fedora : elle ne prouve pas une protection contre la perte de l'hôte. Git local n'est pas non plus une copie hors machine. L'essai n'a pas réinstallé TrueNAS, restauré son export de configuration, redémarré toute la VM ni simulé une panne matérielle. L'API distante authentifiée reste à préparer ; la console locale utilisée possède des privilèges administratifs.
+La sauvegarde exportée est hors VM, mais reste sur le même stockage physique Fedora : elle ne prouve pas une protection contre la perte de l'hôte. Git local n'est pas non plus une copie hors machine. L'essai n'a pas réinstallé TrueNAS, restauré son export de configuration ni simulé une panne matérielle. Le redémarrage complet de la VM a ensuite été effectué pour l’[essai d’import](truenas-import-trial.md) : la donnée Redis a été relue identique, sans redéploiement manuel de l’app. L'API distante authentifiée reste à préparer ; la console locale utilisée possède des privilèges administratifs.
 
-Avant de préparer une migration : sauvegardes indépendantes vérifiées, export privé de configuration avec secret seed, répétition d'une réinstallation/reprise, essai d'import d'un pool jetable reproduisant le dataset racine OMV et ses ACL/UID/chemins, puis vérifications Windows/Shield et matériel réel. Le Compose qBittorrent/VPN avec preuve de blocage du trafic en panne VPN reste un essai distinct. Le placement des données Apps, le SSD, la mémoire et les performances réelles restent à décider ou mesurer. Aucun import du pool de production ni upgrade de fonctionnalités ZFS n'est autorisé par ce rapport.
+Avant de préparer une migration : sauvegardes indépendantes vérifiées, export privé de configuration avec secret seed, répétition d'une réinstallation/reprise, compléments à l’[import synthétique réalisé](truenas-import-trial.md) pour la compatibilité exacte du pool OMV et ses ACL réelles, puis vérifications Windows/Shield et matériel réel. Le Compose qBittorrent/VPN avec preuve de blocage du trafic en panne VPN reste un essai distinct. Le placement des données Apps, le SSD, la mémoire et les performances réelles restent à décider ou mesurer. Aucun import du pool de production ni upgrade de fonctionnalités ZFS n'est autorisé par ce rapport.
 
 ## Validation et état laissé
 

@@ -1,0 +1,179 @@
+{
+  "checked_at": "2026-10-12T22:06:39.818199+00:00",
+  "endpoint": "127.0.0.1:18445",
+  "share": "import-media",
+  "before_share_policy": [
+    {
+      "user": "drew",
+      "command": "get prive-drew-fictif.txt PRIVATE_RUNTIME/uid-mismatch.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "get prive-drew-fictif.txt PRIVATE_RUNTIME/uid-match.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "put PRIVATE_RUNTIME/import-write.txt kodi-before-policy.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "del kodi-before-policy.txt",
+      "expected": "success",
+      "passed": true
+    }
+  ],
+  "after_share_policy": [
+    {
+      "user": "import-drew",
+      "command": "ls",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "get movies/film-fictif.txt PRIVATE_RUNTIME/import-drew-film-fictif.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "get tv/episode-fictif.txt PRIVATE_RUNTIME/import-drew-episode-fictif.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "get music/piste-fictive.txt PRIVATE_RUNTIME/import-drew-piste-fictive.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "ls",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get movies/film-fictif.txt PRIVATE_RUNTIME/import-kodi-film-fictif.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get tv/episode-fictif.txt PRIVATE_RUNTIME/import-kodi-episode-fictif.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get music/piste-fictive.txt PRIVATE_RUNTIME/import-kodi-piste-fictive.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "mkdir access-check-20261012",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "put PRIVATE_RUNTIME/import-write.txt access-check-20261012/lecture.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "put PRIVATE_RUNTIME/import-write.txt tv/drew-write-check.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "rename tv/drew-write-check.txt tv/drew-renamed.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "del tv/drew-renamed.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-drew",
+      "command": "put PRIVATE_RUNTIME/import-write.txt access-check-20261012/lecture.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get access-check-20261012/lecture.txt PRIVATE_RUNTIME/import-read-after.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "put PRIVATE_RUNTIME/import-write.txt kodi-forbidden.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "put PRIVATE_RUNTIME/import-write.txt access-check-20261012/forbidden.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "put PRIVATE_RUNTIME/import-write.txt access-check-20261012/lecture.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "put PRIVATE_RUNTIME/import-write.txt music/piste-fictive.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "mkdir access-check-20261012/forbidden-dir",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "rename access-check-20261012/lecture.txt access-check-20261012/renamed.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "del access-check-20261012/lecture.txt",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    },
+    {
+      "user": "import-kodi",
+      "command": "get access-check-20261012/lecture.txt PRIVATE_RUNTIME/import-read-final.txt",
+      "expected": "success",
+      "passed": true
+    },
+    {
+      "user": "anonymous",
+      "command": "ls",
+      "expected": "NT_STATUS_ACCESS_DENIED",
+      "passed": true
+    }
+  ],
+  "post_policy_operations": 24,
+  "all_passed": true
+}

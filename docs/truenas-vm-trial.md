@@ -6,6 +6,8 @@ Préparation du 12 octobre 2026, autorisée pour découvrir TrueNAS avant de cho
 
 Les essais suivants sont terminés : [récupération ciblée depuis un snapshot](truenas-snapshot-trial.md) et [Custom App Compose/Git avec restauration de données](truenas-compose-trial.md). TrueNAS répond à ces besoins dans la VM ; aucune migration matérielle n’est décidée.
 
+L’[essai d’import ZFS représentatif](truenas-import-trial.md) est également terminé : pool jetable `nas` importé, partage du dossier racine `media` accepté et droits SMB vérifiés. **L’état courant exige `start --import-trial`** pour retrouver les quatre disques supplémentaires de ce pool.
+
 ## Environnement
 
 | Élément | Configuration de l'essai |
@@ -15,6 +17,7 @@ Les essais suivants sont terminés : [récupération ciblée depuis un snapshot]
 | Ressources | 2 vCPU et 8 Gio de RAM ; démarrage refusé si moins de 10 Gio sont disponibles sur l'hôte. |
 | Disque système | `boot.qcow2`, capacité virtuelle 32 Gio, numéro virtuel `trial-disk-0`. |
 | Disques de données | `data-1.qcow2` à `data-4.qcow2`, 16 Gio chacun, numéros virtuels `trial-disk-1` à `trial-disk-4`. |
+| Disques de l’essai d’import | Quatre `import-1.qcow2` à `import-4.qcow2`, 4 Gio chacun, serials `import-trial-1` à `import-trial-4`, attachés seulement avec `--import-trial`. |
 | Emplacement privé | `.local/truenas-vm/`, ignoré par Git, permissions du dossier 0700. |
 | Réseau | Réseau utilisateur QEMU, `restrict=on`, IPv6 désactivé ; aucun pont sur le LAN. |
 | Interface Web | `http://127.0.0.1:18080` ou `https://127.0.0.1:18443` depuis Fedora seulement. |
@@ -22,7 +25,7 @@ Les essais suivants sont terminés : [récupération ciblée depuis un snapshot]
 | Application Redis | `127.0.0.1:16379` vers le port 16379 invité ; usage fictif uniquement. |
 | Console | VNC sur `127.0.0.1:5959`, socket série privé `serial.sock`, socket QMP privé `qmp.sock`. |
 
-Les disques QCOW2 grossissent avec leur contenu : les 96 Gio virtuels ne sont pas préalloués. Prévoir aussi environ 2,34 Go pour l'ISO. Tous ces fichiers reposent sur le même stockage physique Fedora : cet essai ne mesure ni les performances du NAS, ni la tolérance à une panne physique, ni SMART.
+Les disques QCOW2 grossissent avec leur contenu : les 96 Gio virtuels du socle, auxquels s’ajoutent les 16 Gio de l’essai d’import, ne sont pas préalloués. Prévoir aussi environ 2,34 Go pour l'ISO. Tous ces fichiers reposent sur le même stockage physique Fedora : cet essai ne mesure ni les performances du NAS, ni la tolérance à une panne physique, ni SMART.
 
 L'invité ne peut pas initier de connexion vers le LAN, le NAS, l'hôte ou Internet. Seules les redirections locales explicites permettent à Fedora de joindre l'interface de la VM. Aucun disque physique, répertoire partagé de l'hôte ou partage du NAS n'est attaché. Aucun paquet, réseau libvirt ou service de l'hôte n'est installé ou reconfiguré. La VM ne démarre pas automatiquement avec Fedora.
 
@@ -34,13 +37,15 @@ Depuis `/home/alacasse/projects/my-nas` :
 # État courant
 python3 scripts/truenas-vm.py status
 
-# Démarrer le système déjà installé
-python3 scripts/truenas-vm.py start
+# Démarrer l’état courant, avec les disques du pool d’import nas
+python3 scripts/truenas-vm.py start --import-trial
 
 # Demander un arrêt normal, puis vérifier qu'il est terminé
 python3 scripts/truenas-vm.py stop
 python3 scripts/truenas-vm.py status
 ```
+
+`start` sans option conserve le démarrage initial à cinq disques : il ne présente pas le pool jetable `nas` désormais enregistré. Pour cet état de laboratoire, utiliser `--import-trial` à chaque démarrage. L’option est interdite avec `--installer`. `prepare-import`, VM arrêtée, crée uniquement les quatre images supplémentaires absentes et refuse une image existante invalide ; elle ne les réinitialise jamais.
 
 `stop` demande l'arrêt ACPI de l'invité ; il ne le tue pas de force. Attendre l'état `stopped` avant de considérer les fichiers comme fermés. Les mots de passe et les exports de configuration restent hors Git. Le port HTTPS présente le certificat local de cet invité ; le navigateur peut demander de confirmer son utilisation.
 
@@ -51,7 +56,7 @@ python3 scripts/truenas-vm.py prepare
 python3 scripts/truenas-vm.py start --installer
 ```
 
-Le mode `--installer` n'attache que le disque système virtuel et l'ISO. Il sert à installer ou réinstaller le système de test ; ne pas l'utiliser pour reprendre une VM déjà installée. L'installation peut effacer le contenu du disque système virtuel. Le lanceur n'exécute lui-même aucune commande de formatage. Le démarrage normal attache les cinq disques, sans l'ISO.
+Le mode `--installer` n'attache que le disque système virtuel et l'ISO. Il sert à installer ou réinstaller le système de test ; ne pas l'utiliser pour reprendre une VM déjà installée. L'installation peut effacer le contenu du disque système virtuel. Le lanceur n'exécute lui-même aucune commande de formatage. Le démarrage normal attache les cinq disques, sans l'ISO. `--import-trial` y ajoute les quatre disques jetables.
 
 ## Ce que l'on veut évaluer
 

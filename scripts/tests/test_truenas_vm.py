@@ -71,6 +71,99 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(len(set(serials)), 5)
         self.assertNotIn(str(VM.ISO), " ".join(args))
 
+    def test_import_boot_has_nine_disks_and_unique_serials(self):
+        with patch.object(VM, "binary", return_value="qemu"):
+            args = VM.command(False, import_trial=True)
+        self.assertEqual(args.count("-drive"), 9)
+        devices = [args[i + 1] for i, arg in enumerate(args) if arg == "-device"]
+        serials = [value.split("serial=")[1] for value in devices if "serial=" in value]
+        self.assertEqual(len(set(serials)), 9)
+        self.assertEqual(serials[5:], [f"import-trial-{n}" for n in range(1, 5)])
+        for path, size in VM.IMPORT_DISKS:
+            self.assertEqual(size, 4)
+            self.assertIn(f"file={path},format=qcow2", " ".join(args))
+        self.assertNotIn(str(VM.ISO), " ".join(args))
+
+    def test_installer_rejects_import_trial_before_checks(self):
+        with patch.object(VM, "running") as running:
+            with self.assertRaises(RuntimeError):
+                VM.start(True, True, import_trial=True)
+            running.assert_not_called()
+        with self.assertRaises(RuntimeError):
+            VM.command(True, import_trial=True)
+
+    def test_prepare_import_preserves_existing_and_creates_four_gib(self):
+        with tempfile.TemporaryDirectory() as directory:
+            disks = [(Path(directory) / f"import-{n}.qcow2", 4) for n in range(1, 5)]
+            disks[0][0].write_bytes(b"existing-pool-data")
+            def image_operation(args):
+                if args[1] == "info":
+                    return json.dumps({"format": "qcow2", "virtual-size": 4 * 1024**3})
+                self.assertEqual(args[-1], "4G")
+                return ""
+            with (patch.object(VM, "IMPORT_DISKS", disks),
+                  patch.object(VM, "running", return_value=None),
+                  patch.object(VM, "binary", return_value="qemu-img"),
+                  patch.object(VM, "verify_iso") as iso,
+                  patch.object(VM, "run", side_effect=image_operation) as run):
+                VM.prepare(import_trial=True)
+                VM.prepare(import_trial=True)
+                iso.assert_not_called()
+            self.assertEqual(disks[0][0].read_bytes(), b"existing-pool-data")
+            self.assertEqual(sum(call.args[0][1] == "create" for call in run.call_args_list), 3)
+            self.assertTrue(all(path.exists() for path, _ in disks))
+
+    def test_import_images_reject_missing_symlink_and_invalid_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            disk = Path(directory) / "import-1.qcow2"
+            with (patch.object(VM, "DISKS", []), patch.object(VM, "IMPORT_DISKS", [(disk, 4)]),
+                  patch.object(VM, "running", return_value=None),
+                  patch.object(VM, "binary", return_value="qemu-img")):
+                with self.assertRaises(FileNotFoundError):
+                    VM.start(False, True, import_trial=True)
+                target = Path(directory) / "target"
+                target.write_bytes(b"preserved")
+                disk.symlink_to(target)
+                with self.assertRaises(RuntimeError):
+                    VM.prepare(import_trial=True)
+                disk.unlink()
+                disk.write_bytes(b"preserved")
+                for extra in ({"virtual-size": 16 * 1024**3}, {"backing-filename": "/tmp/other"},
+                              {"format-specific": {"data": {"data-file": "/tmp/other"}}},
+                              {"encrypted": True}):
+                    info = {"format": "qcow2", "virtual-size": 4 * 1024**3, **extra}
+                    with self.subTest(extra=extra), patch.object(VM, "run", return_value=json.dumps(info)) as run:
+                        with self.assertRaises(RuntimeError):
+                            VM.prepare(import_trial=True)
+                        with self.assertRaises(RuntimeError):
+                            VM.start(False, True, import_trial=True)
+                        self.assertTrue(all(call.args[0][1] == "info" for call in run.call_args_list))
+                    self.assertEqual(disk.read_bytes(), b"preserved")
+
+    def test_import_images_reject_wrong_owner_and_hardlinks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            disk = Path(directory) / "import-1.qcow2"
+            disk.write_bytes(b"preserved")
+            metadata = disk.lstat()
+            with (patch.object(VM, "IMPORT_DISKS", [(disk, 4)]),
+                  patch.object(VM, "running", return_value=None),
+                  patch.object(VM, "binary", return_value="qemu-img"),
+                  patch.object(VM.os, "getuid", return_value=metadata.st_uid + 1),
+                  patch.object(VM, "run") as run):
+                with self.assertRaises(RuntimeError):
+                    VM.prepare(import_trial=True)
+                run.assert_not_called()
+            (Path(directory) / "hardlink").hardlink_to(disk)
+            with self.assertRaises(RuntimeError):
+                VM.verify_disks("qemu-img", [(disk, 4)])
+            self.assertEqual(disk.read_bytes(), b"preserved")
+
+    def test_prepare_import_requires_stopped_vm(self):
+        with patch.object(VM, "running", return_value={"status": "running"}), patch.object(VM, "run") as run:
+            with self.assertRaises(RuntimeError):
+                VM.prepare(import_trial=True)
+            run.assert_not_called()
+
     def test_network_exposes_only_loopback_trial_ports(self):
         for installer in (False, True):
             with self.subTest(installer=installer), patch.object(VM, "binary", return_value="qemu"):
