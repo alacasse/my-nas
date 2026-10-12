@@ -49,6 +49,16 @@ Piste proposée : commencer par Google Takeout. Google documente un export ponct
 
 Critères proposés : vérifier l'intégrité des archives, la présence de photos et vidéos lisibles, la conservation des métadonnées et une seconde copie hors du NAS. Le stockage local doit préserver les fichiers déjà sauvegardés même s'ils sont ensuite supprimés chez Google. Volume total, fréquence souhaitée et méthode de récupération restent inconnus. Aucune connexion au compte Google, export, installation ou opération sur les photos n'a été effectuée.
 
+### Idée future facultative : télécommande VPN sur téléphone
+
+Notée à la demande de l'utilisateur le 12 octobre 2026 comme un « nice to have », aussi pour le plaisir de développer un petit outil. Ce projet ne fait pas partie du socle ni des travaux prioritaires de reconstruction.
+
+Idée : une petite application web accessible sur téléphone, Windows et Fedora permettrait de choisir, pour la Shield ou un ordinateur, entre Internet habituel et un profil VPN préconfiguré, notamment une sortie américaine. Le téléphone appellerait une API sur le NAS, qui agirait sur les affectations VPN Fusion du routeur ASUS. Le trafic Internet continuerait de passer par le routeur ; le NAS servirait uniquement de télécommande.
+
+Avant tout développement, vérifier la méthode de pilotage et sa compatibilité avec le routeur et son firmware. Prévoir un accès local authentifié, des secrets hors Git et un affichage de l'état réellement relu sur le routeur. La protection VPN permanente de qBittorrent resterait indépendante. L'accès au catalogue américain de Netflix ne serait pas garanti.
+
+Statut : idée conservée pour plus tard, sans échéance ni autorisation de déploiement ou de modification du NAS ou du routeur.
+
 ## Ce que Git doit conserver
 
 | Périmètre | Contenu à suivre |
