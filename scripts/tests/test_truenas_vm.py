@@ -71,6 +71,19 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(len(set(serials)), 5)
         self.assertNotIn(str(VM.ISO), " ".join(args))
 
+    def test_network_exposes_only_loopback_web_and_smb_ports(self):
+        for installer in (False, True):
+            with self.subTest(installer=installer), patch.object(VM, "binary", return_value="qemu"):
+                args = VM.command(installer)
+            self.assertEqual(args.count("-netdev"), 1)
+            network = args[args.index("-netdev") + 1].split(",")
+            self.assertEqual(network, [
+                "user", "id=net0", "restrict=on", "ipv6=off",
+                "hostfwd=tcp:127.0.0.1:18080-:80",
+                "hostfwd=tcp:127.0.0.1:18443-:443",
+                "hostfwd=tcp:127.0.0.1:18445-:445",
+            ])
+
     def test_external_backing_and_wrong_size_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             disk = Path(directory) / "disk.qcow2"

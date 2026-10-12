@@ -2,7 +2,7 @@
 
 Préparation du 12 octobre 2026, autorisée pour découvrir TrueNAS avant de choisir la plateforme du NAS. Cet essai ne constitue pas une décision de migration. Le NAS actuel reste hors du périmètre.
 
-**Prêt pour l'essai :** TrueNAS est installé et démarré. Ouvrir [l'interface locale](http://127.0.0.1:18080/ui/) sur Fedora et définir le mot de passe du compte administrateur proposé. Aucun mot de passe n'a été généré ou conservé par l'agent. Les quatre disques de données sont vierges ; aucun pool de données ni service applicatif n'a encore été créé.
+**Essai en cours :** TrueNAS est installé et démarré. Le compte administrateur a été configuré par l'utilisateur. Un pool `trial` et un partage SMB `media` ont ensuite été créés dans la VM : [test des accès drew en lecture/écriture et Kodi en lecture seule](truenas-smb-trial.md), avec 29 opérations SMB conformes. Aucun mot de passe administrateur n'a été lu ; les comptes SMB ont leurs propres identifiants de test privés.
 
 ## Environnement
 
@@ -16,6 +16,7 @@ Préparation du 12 octobre 2026, autorisée pour découvrir TrueNAS avant de cho
 | Emplacement privé | `.local/truenas-vm/`, ignoré par Git, permissions du dossier 0700. |
 | Réseau | Réseau utilisateur QEMU, `restrict=on`, IPv6 désactivé ; aucun pont sur le LAN. |
 | Interface Web | `http://127.0.0.1:18080` ou `https://127.0.0.1:18443` depuis Fedora seulement. |
+| Partage SMB de test | `127.0.0.1:18445` vers le port 445 invité, accessible depuis Fedora seulement. |
 | Console | VNC sur `127.0.0.1:5959`, socket série privé `serial.sock`, socket QMP privé `qmp.sock`. |
 
 Les disques QCOW2 grossissent avec leur contenu : les 96 Gio virtuels ne sont pas préalloués. Prévoir aussi environ 2,34 Go pour l'ISO. Tous ces fichiers reposent sur le même stockage physique Fedora : cet essai ne mesure ni les performances du NAS, ni la tolérance à une panne physique, ni SMART.
@@ -74,7 +75,7 @@ Vérifications effectuées le 12 octobre 2026, jusqu'à 21 h 04 UTC environ :
 
 Commande de validation du lanceur : `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_truenas_vm.py`.
 
-Pas encore validés : création d'un pool de données, partages, snapshots/restauration, applications Compose, automatisation authentifiée et récupération après panne. L'essai ne constitue donc pas encore une validation de migration ni de reconstruction du NAS.
+Complément du même jour : pool de données et partage SMB créés via l'API locale, droits des comptes testés depuis Fedora. Voir le [rapport SMB](truenas-smb-trial.md). Pas encore validés : snapshots/restauration, applications Compose, automatisation distante authentifiée et récupération après panne. L'essai ne constitue donc pas encore une validation de migration ni de reconstruction du NAS.
 
 ## Sources
 

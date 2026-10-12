@@ -1,0 +1,121 @@
+{
+  "version": "TrueNAS-25.10.7",
+  "pools": [
+    {
+      "name": "trial",
+      "status": "ONLINE",
+      "path": "/mnt/trial"
+    }
+  ],
+  "dataset": [
+    {
+      "id": "trial/media",
+      "aclmode": {
+        "parsed": "restricted",
+        "rawvalue": "restricted",
+        "value": "RESTRICTED",
+        "source": "LOCAL",
+        "source_info": null
+      },
+      "acltype": {
+        "parsed": "nfsv4",
+        "rawvalue": "nfsv4",
+        "value": "NFSV4",
+        "source": "LOCAL",
+        "source_info": null
+      },
+      "mountpoint": "/mnt/trial/media"
+    }
+  ],
+  "users": [
+    {
+      "id": 71,
+      "uid": 3000,
+      "username": "drew",
+      "shell": "/usr/sbin/nologin",
+      "smb": true,
+      "ssh_password_enabled": false,
+      "sudo_commands": [],
+      "sudo_commands_nopasswd": [],
+      "roles": []
+    },
+    {
+      "id": 72,
+      "uid": 3001,
+      "username": "kodi",
+      "shell": "/usr/sbin/nologin",
+      "smb": true,
+      "ssh_password_enabled": false,
+      "sudo_commands": [],
+      "sudo_commands_nopasswd": [],
+      "roles": []
+    }
+  ],
+  "share": [
+    {
+      "name": "media",
+      "path": "/mnt/trial/media",
+      "enabled": true,
+      "readonly": false
+    }
+  ],
+  "service": [
+    {
+      "service": "cifs",
+      "enable": true,
+      "state": "RUNNING"
+    }
+  ],
+  "acl": {
+    "path": "/mnt/trial/media",
+    "user": null,
+    "group": null,
+    "uid": 0,
+    "gid": 0,
+    "acltype": "NFS4",
+    "acl": [
+      {
+        "tag": "owner@",
+        "type": "ALLOW",
+        "perms": {
+          "BASIC": "FULL_CONTROL"
+        },
+        "flags": {
+          "BASIC": "INHERIT"
+        },
+        "id": -1,
+        "who": null
+      },
+      {
+        "tag": "USER",
+        "type": "ALLOW",
+        "perms": {
+          "BASIC": "MODIFY"
+        },
+        "flags": {
+          "BASIC": "INHERIT"
+        },
+        "id": 3000,
+        "who": null
+      },
+      {
+        "tag": "USER",
+        "type": "ALLOW",
+        "perms": {
+          "BASIC": "READ"
+        },
+        "flags": {
+          "BASIC": "INHERIT"
+        },
+        "id": 3001,
+        "who": null
+      }
+    ],
+    "aclflags": {
+      "autoinherit": false,
+      "protected": false,
+      "defaulted": false
+    },
+    "trivial": false
+  }
+}

@@ -2,6 +2,7 @@
 
 ## Direction actuelle
 
+- [Droits du partage SMB dans la VM](truenas-smb-trial.md) : `drew` en lecture/écriture, `kodi` en lecture seule, 29 opérations de test vérifiées depuis Fedora.
 - [Essai local de TrueNAS en VM](truenas-vm-trial.md) : VM jetable isolée sur Fedora, sans accès au NAS ; commandes et critères d'évaluation.
 - [OMV et TrueNAS actuels](omv-truenas-comparison-2026-10-12.md) : OMV 8.5.11 et TrueNAS CE 25.10.7 ; Docker, ZFS, récupération et contraintes de migration pour le NAS existant.
 - [Comparatif NAS et projet open source](nas-alternatives-sources-2026-10-12.md) : choix de plateforme rouvert le 12 octobre 2026 ; explorer solution existante et projet personnel avant de décider.

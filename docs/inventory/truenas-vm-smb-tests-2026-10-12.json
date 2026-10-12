@@ -1,0 +1,213 @@
+{
+  "date_utc": "2026-10-12T21:21:58.984164+00:00",
+  "endpoint": "127.0.0.1:18445",
+  "share": "media",
+  "test_directory": "essai-20261012-212157",
+  "checks": [
+    {
+      "user": "drew",
+      "command": "ls",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "mkdir essai-20261012-212157",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "put FIXTURES/original.txt essai-20261012-212157/initial.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "get essai-20261012-212157/initial.txt FIXTURES/drew-initial.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "put FIXTURES/modified.txt essai-20261012-212157/initial.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "get essai-20261012-212157/initial.txt FIXTURES/drew-modified.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "rename essai-20261012-212157/initial.txt essai-20261012-212157/lecture.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "put FIXTURES/original.txt essai-20261012-212157/to-delete.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "del essai-20261012-212157/to-delete.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "mkdir essai-20261012-212157/sous-dossier",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "put FIXTURES/original.txt essai-20261012-212157/sous-dossier/lecture.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "mkdir essai-20261012-212157/vide",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "mkdir essai-20261012-212157/writer-removes-this",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "drew",
+      "command": "rmdir essai-20261012-212157/writer-removes-this",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "kodi",
+      "command": "ls",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "kodi",
+      "command": "ls essai-20261012-212157/*",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "kodi",
+      "command": "ls essai-20261012-212157/sous-dossier/*",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "kodi",
+      "command": "get essai-20261012-212157/lecture.txt FIXTURES/kodi-read.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "kodi",
+      "command": "get essai-20261012-212157/sous-dossier/lecture.txt FIXTURES/kodi-nested.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "kodi",
+      "command": "put FIXTURES/original.txt kodi-root-essai-20261012-212157.txt",
+      "expected": "access_denied",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "user": "kodi",
+      "command": "put FIXTURES/original.txt essai-20261012-212157/new.txt",
+      "expected": "access_denied",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "user": "kodi",
+      "command": "put FIXTURES/original.txt essai-20261012-212157/lecture.txt",
+      "expected": "access_denied",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "user": "kodi",
+      "command": "put FIXTURES/original.txt essai-20261012-212157/sous-dossier/new.txt",
+      "expected": "access_denied",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "user": "kodi",
+      "command": "mkdir essai-20261012-212157/kodi-dir",
+      "expected": "access_denied",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "kodi",
+      "command": "rename essai-20261012-212157/lecture.txt essai-20261012-212157/renamed.txt",
+      "expected": "access_denied",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "user": "kodi",
+      "command": "del essai-20261012-212157/lecture.txt",
+      "expected": "access_denied",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "kodi",
+      "command": "rmdir essai-20261012-212157/vide",
+      "expected": "access_denied",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "kodi",
+      "command": "get essai-20261012-212157/lecture.txt FIXTURES/kodi-unchanged.txt",
+      "expected": "success",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "user": "anonymous",
+      "command": "ls",
+      "expected": "access_denied",
+      "passed": true,
+      "exit_code": 1
+    }
+  ],
+  "all_passed": true,
+  "content_integrity_verified": true
+}

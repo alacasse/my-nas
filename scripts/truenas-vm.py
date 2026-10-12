@@ -187,7 +187,7 @@ def command(installer):
             "-display", "none", "-vnc", "127.0.0.1:59", "-daemonize",
             "-pidfile", str(PID), "-qmp", f"unix:{QMP},server=on,wait=off",
             "-serial", f"unix:{SERIAL},server=on,wait=off",
-            "-netdev", "user,id=net0,restrict=on,ipv6=off,hostfwd=tcp:127.0.0.1:18080-:80,hostfwd=tcp:127.0.0.1:18443-:443",
+            "-netdev", "user,id=net0,restrict=on,ipv6=off,hostfwd=tcp:127.0.0.1:18080-:80,hostfwd=tcp:127.0.0.1:18443-:443,hostfwd=tcp:127.0.0.1:18445-:445",
             "-device", "virtio-net-pci,netdev=net0", "-boot", "order=d" if installer else "order=c"]
     for index, (path, _) in enumerate(DISKS[:1] if installer else DISKS):
         args.extend(["-drive", f"file={path},format=qcow2,if=none,id=disk{index}",
