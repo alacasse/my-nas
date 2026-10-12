@@ -9,3 +9,6 @@ apps/qbittorrent/vpn-config/credentials.conf
 
 # Generated secrets
 apps/qbittorrent/secret.yaml
+
+# Disposable local VM images, logs, sockets and credentials
+/.local/truenas-vm/

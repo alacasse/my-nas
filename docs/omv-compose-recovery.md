@@ -6,6 +6,8 @@ Choix de plateforme rouvert ensuite par l'utilisateur : explorer les solutions N
 
 Précision suivante : démarrer avec Docker Compose et garder Kubernetes pour un apprentissage ultérieur. Le temps de préparation et de maintenance compte davantage que construire un socle maison. Le [comparatif ciblé OMV / TrueNAS](omv-truenas-comparison-2026-10-12.md) maintient les deux solutions intégrées en contention, sans décision de migration.
 
+Étape suivante autorisée : [essayer TrueNAS dans une VM locale isolée](truenas-vm-trial.md), sans toucher au NAS actuel. Le choix de migrer reste ouvert ; l'essai doit permettre de juger l'administration, le stockage, l'automatisation et la récupération.
+
 Cette note définit la cible. Elle ne constitue ni un inventaire vérifié de la configuration actuelle ni une procédure de restauration déjà testée. Les anciens documents Ubuntu, Kubernetes et Flux décrivent une autre architecture et ne sont pas le mode opératoire de cette cible.
 
 ## Services et usages retenus
@@ -104,7 +106,7 @@ Un essai sur une machine ou une VM isolée, avec des données de test, devra con
 
 ## Prochaine étape
 
-L'[inventaire en lecture seule](omv-inventory-2026-10-12.md) et la vérification Kodi permettent de proposer le socle ci-dessus. Comparer d'abord les plateformes NAS actuelles et le périmètre d'un éventuel projet open source, puis choisir la plateforme. Préparer ensuite sa version cible et une procédure de reconstruction tenant compte des sauvegardes, de ZFS et du retour arrière, avant de produire les fichiers de déploiement de la première application. Réévaluer l'accès invité au partage `config` avant d'y placer des secrets applicatifs. L'affectation du SSD reste une décision séparée.
+L'[inventaire en lecture seule](omv-inventory-2026-10-12.md), la vérification Kodi et le comparatif des plateformes sont disponibles. Préparer l'essai TrueNAS local, puis évaluer son adéquation avant de choisir la plateforme. Préparer ensuite sa version cible et une procédure de reconstruction tenant compte des sauvegardes, de ZFS et du retour arrière, avant de produire les fichiers de déploiement de la première application. Réévaluer l'accès invité au partage `config` avant d'y placer des secrets applicatifs. L'affectation du SSD reste une décision séparée.
 
 ## Références
 
