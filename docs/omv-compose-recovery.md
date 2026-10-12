@@ -11,6 +11,8 @@ Précisions de l'utilisateur du 12 octobre 2026 : Plex n'est pas utilisé ; l'ut
 | Élément | Place dans la reconstruction |
 | --- | --- |
 | Portainer | Exclu du socle ; gestion des applications par fichiers Compose et agent. |
+| MariaDB historique | Exclu du nouveau périmètre par décision antérieure ; aucune configuration MySQL/MariaDB dans le profil Kodi Shield vérifié le 12 octobre. |
+| phpMyAdmin | Non retenu dans le socle proposé : interface d'administration de bases, sans besoin identifié après exclusion de MariaDB. |
 | Plex | Exclu : aucun usage déclaré. |
 | Kodi headless sur le NAS | Non retenu pour le socle ; aucun besoin identifié de mise à jour centralisée d'une bibliothèque partagée. Le Kodi de la Shield reste distinct. |
 | Ancien conteneur GPhotoSync | Non retenu ; conserver le besoin de sauvegarde Google Photos, avec une méthode à réévaluer. |
@@ -19,6 +21,25 @@ Précisions de l'utilisateur du 12 octobre 2026 : Plex n'est pas utilisé ; l'ut
 Ces choix concernent la cible. Ils ne déclenchent aucune suppression de conteneur, de configuration, de base ou de photos existantes.
 
 Kodi headless servait notamment à actualiser une bibliothèque Kodi partagée via MySQL sans garder un lecteur allumé. L'image LinuxServer présente dans l'inventaire est abandonnée. [Documentation du projet](https://github.com/linuxserver-archive/docker-kodi-headless)
+
+### Vérification de la dépendance Kodi à MariaDB
+
+Le 12 octobre 2026 à 19 h 58 UTC, une lecture ADB ciblée de `advancedsettings.xml` sur la Shield n'a trouvé ni section `videodatabase` ni section `musicdatabase`. `profiles.xml` déclare un seul profil, le profil principal, avec `lastloaded=0`. Les seuls champs retenus sont dans [le relevé filtré](inventory/kodi-database-settings-2026-10-12.json). Aucun mot de passe, contenu de médiathèque ou fichier XML brut n'a été ajouté au dépôt ; Kodi n'a pas été redémarré.
+
+Cette configuration correspond au fonctionnement SQLite local documenté par Kodi. Elle ne configure pas de dépendance des bibliothèques vidéo et musicale à MariaDB. Le relevé porte sur les fichiers de configuration, pas sur une trace d'exécution ; il ne démontre pas l'absence de tout autre client MariaDB. [Paramètres officiels Kodi](https://kodi.wiki/view/Advancedsettings.xml#musicdatabase/videodatabase)
+
+La décision de ne pas reprendre MariaDB et de ne pas sauvegarder les anciennes bases applicatives figurait déjà dans `nas-downloads/docs/kodi-database.md`, daté du 7 octobre. La vérification actuelle conforte cette direction sans arrêter le serveur existant. phpMyAdmin est une interface d'administration de MySQL/MariaDB ; aucun usage indépendant n'a été identifié pour la cible. [Documentation phpMyAdmin](https://docs.phpmyadmin.net/en/latest/intro.html)
+
+### Socle proposé et ordre de préparation
+
+| Étape | Résultat attendu | État |
+| --- | --- | --- |
+| Socle NAS | OMV, ZFS, partages Windows/Fedora/Shield, comptes et droits documentés. | Existant inventorié ; versions cibles et procédure de réinstallation à préparer. |
+| Récupération | Configuration Git disponible hors NAS, secrets protégés, sauvegardes et essai de restauration. | Configuration suivie localement ; copie Git distante, sauvegardes récurrentes et restauration non validées. |
+| Première application | Téléchargement directement sur le NAS avec VPN et blocage du trafic en cas de panne VPN. | Périmètre de `nas-downloads` ; fichiers Compose et déploiement à préparer. |
+| Photos personnelles | Copie Google Photos sur le NAS, puis ajouts et vérification. | Besoin futur retenu ; méthode et fréquence à valider. |
+
+Aucun des six conteneurs historiques n'est nécessaire au socle proposé sur la base des usages déclarés et des vérifications disponibles. Cela définit ce que l'on souhaite reconstruire, sans autoriser leur arrêt ou leur suppression dans l'installation actuelle. Les bases locales et paramètres de Kodi sur la Shield font partie de la récupération du lecteur ; ils ne sont pas couverts par la seule copie des médias du NAS.
 
 ### Sauvegarde Google Photos à préparer ultérieurement
 
@@ -69,7 +90,7 @@ Un essai sur une machine ou une VM isolée, avec des données de test, devra con
 
 ## Prochaine étape
 
-L'[inventaire en lecture seule](omv-inventory-2026-10-12.md) inclut maintenant les champs OMV et Docker du collecteur privilégié et un relevé JSON filtré. Comparer l'existant aux services que l'on souhaite réellement conserver, puis définir leurs fichiers Compose et leurs procédures de récupération. Réévaluer l'accès invité au partage `config` avant d'y placer des secrets applicatifs. L'affectation du SSD reste une décision séparée.
+L'[inventaire en lecture seule](omv-inventory-2026-10-12.md) et la vérification Kodi permettent de proposer le socle ci-dessus. Préparer maintenant la version OMV cible et une procédure de reconstruction tenant compte des sauvegardes, de ZFS et du retour arrière, avant de produire les fichiers Compose de la première application. Réévaluer l'accès invité au partage `config` avant d'y placer des secrets applicatifs. L'affectation du SSD reste une décision séparée.
 
 ## Références
 

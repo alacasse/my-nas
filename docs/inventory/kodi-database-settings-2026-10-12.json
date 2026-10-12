@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-10-12T19:58:36.917744+00:00",
+  "method": "Read-only ADB; selected fields from Kodi userdata advancedsettings.xml and profiles.xml",
+  "database_settings": {
+    "videodatabase": {
+      "present": false,
+      "type": null,
+      "host_configured": false
+    },
+    "musicdatabase": {
+      "present": false,
+      "type": null,
+      "host_configured": false
+    }
+  },
+  "profiles": {
+    "readable": true,
+    "lastloaded": "0",
+    "profile_count": 1,
+    "profile_dirs": ["special://masterprofile/"]
+  },
+  "limits": [
+    "Configuration on disk, not a runtime trace of database connections",
+    "No SQL query, media content read, database backup or application restart",
+    "Does not rule out other MariaDB clients"
+  ]
+}
